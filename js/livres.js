@@ -29,6 +29,7 @@ const LIVRES = [
   { titre: '51 actionneurs pour Arduino',
     description: 'Le guide illustré pour éclairer, afficher, sonner et faire bouger tes montages. Chacun des 51 actionneurs a sa fiche de 2 pages : explication simple, câblage en image, code C++ commenté, le même programme en blocs et un défi.',
     details: 'Par Ramzi Ahmed. Collection « Arduino à l’école », tome 6. Livre Kindle en français.',
+    couverture: 'images/51-actionneurs.jpg',
     parcours: 'robotique',
     acheter: [['Amazon France', 'https://www.amazon.fr/dp/B0HX2DHDZ3'], ['Amazon Canada', 'https://www.amazon.ca/dp/B0HX2DHDZ3']] },
   { titre: 'Maîtriser l’ESP32',
