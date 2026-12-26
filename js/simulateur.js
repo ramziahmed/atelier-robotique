@@ -49,7 +49,7 @@ void loop() {
 }`;
 const CARTES_SIM = {
   uno: { nom: 'Arduino UNO', dessin: 'arduino', langue: 'cpp', bits: 16, comps: [['led', 'LED rouge', 9, '#ff4a30'], ['led', 'LED verte', 10, '#35c46a'], ['bouton', 'Bouton, relié à GND', 2], ['pot', 'Potentiomètre', 'A0'], ['servo', 'Servomoteur', 6]],
-    ex: [['Clignoter', () => lecon('arduino-1')], ['Bouton', () => lecon('arduino-2')], ['Potentiomètre et variateur', () => `void setup() {
+    ex: [['Clignoter', () => lecon('arduino-1'), 'La LED rouge clignote. Change 500 en 100 dans le code, puis exécute.'], ['Bouton', () => lecon('arduino-2'), 'Appuie sur le bouton : la LED rouge s’allume.'], ['Potentiomètre et variateur', () => `void setup() {
   Serial.begin(9600);
   pinMode(9, OUTPUT);
 }
@@ -60,7 +60,7 @@ void loop() {
   analogWrite(9, force);
   Serial.println(mesure);
   delay(200);
-}`], ['Servo', () => `#include <Servo.h>
+}`, 'Déplace le potentiomètre : la LED rouge change de force.'], ['Servo', () => `#include <Servo.h>
 
 Servo bras;
 
@@ -72,9 +72,9 @@ void loop() {
   int angle = map(analogRead(A0), 0, 1023, 0, 180);
   bras.write(angle);
   delay(15);
-}`], ['Deux tâches avec millis()', () => lecon('arduino-6')]] },
+}`, 'Déplace le potentiomètre : le bras du servo suit.'], ['Deux tâches avec millis()', () => lecon('arduino-6'), 'La LED clignote. Garde le bouton appuyé : elle accélère.']] },
   esp32: { nom: 'ESP32', dessin: 'esp32', langue: 'cpp', bits: 32, comps: [['led', 'LED intégrée', 2, '#4aa3ff'], ['led', 'LED rouge', 23, '#ff4a30'], ['bouton', 'Bouton, relié à GND', 4], ['pot', 'Potentiomètre', 34], ['tel', 'Téléphone sur le même Wi-Fi', 'Wi-Fi']],
-    ex: [['LED depuis un téléphone', () => lecon('esp32-3')], ['Test de la carte', () => lecon('esp32-1')], ['Connexion Wi-Fi', () => lecon('esp32-2')], ['Mesure sur 12 bits', () => `void setup() {
+    ex: [['LED depuis un téléphone', () => lecon('esp32-3'), 'Attends deux secondes que la carte rejoigne le Wi-Fi, puis touche « Ouvrir /on » sur le téléphone : la LED rouge s’allume.'], ['Test de la carte', () => lecon('esp32-1'), 'La LED intégrée clignote et la carte se présente dans le moniteur série.'], ['Connexion Wi-Fi', () => lecon('esp32-2'), 'Regarde le moniteur série : la carte affiche son adresse après la connexion.'], ['Mesure sur 12 bits', () => `void setup() {
   Serial.begin(115200);
   pinMode(23, OUTPUT);
 }
@@ -86,9 +86,9 @@ void loop() {
   Serial.print(volts);
   Serial.println(" V");
   delay(250);
-}`]] },
+}`, 'Déplace le potentiomètre : la LED et la tension affichée changent.']] },
   pi: { nom: 'Raspberry Pi', dessin: 'raspberry', langue: 'python', comps: [['led', 'LED rouge', 17, '#ff4a30'], ['led', 'LED verte', 18, '#35c46a'], ['bouton', 'Bouton, relié à GND', 27], ['servo', 'Servomoteur', 12], ['temp', 'Température du processeur', 'interne']],
-    ex: [['LED et bouton', () => lecon('raspberry-2')], ['Variateur doux', () => `from gpiozero import PWMLED
+    ex: [['LED et bouton', () => lecon('raspberry-2'), 'Appuie sur le bouton : la LED rouge s’allume.'], ['Variateur doux', () => `from gpiozero import PWMLED
 from time import sleep
 
 led = PWMLED(18)
@@ -99,7 +99,7 @@ while True:
         sleep(0.04)
     for i in range(100, -1, -4):
         led.value = i / 100
-        sleep(0.04)`], ['Balayage du servo', () => `from gpiozero import AngularServo
+        sleep(0.04)`, 'La LED verte s’allume et s’éteint en douceur.'], ['Balayage du servo', () => `from gpiozero import AngularServo
 from time import sleep
 
 servo = AngularServo(12, min_angle=0, max_angle=180,
@@ -109,7 +109,7 @@ while True:
     for angle in (0, 45, 90, 135, 180):
         servo.angle = angle
         print(f"Angle : {angle} degrés")
-        sleep(0.7)`], ['Alerte de surchauffe', () => `from gpiozero import CPUTemperature, LED
+        sleep(0.7)`, 'Le servo passe par cinq positions.'], ['Alerte de surchauffe', () => `from gpiozero import CPUTemperature, LED
 from time import sleep
 
 cpu = CPUTemperature()
@@ -123,7 +123,7 @@ while True:
     else:
         alerte.off()
         print(f"Tout va bien : {t:.1f} °C")
-    sleep(1)`]] },
+    sleep(1)`, 'Monte la température au-dessus de 70 °C : la LED rouge s’allume.']] },
   pico: { nom: 'Raspberry Pi Pico W', dessin: 'esp32', langue: 'python', comps: [['led', 'LED intégrée', 'LED', '#35c46a'], ['led', 'LED rouge', 15, '#ff4a30'], ['bouton', 'Bouton, relié à GND', 16], ['pot', 'Potentiomètre', 26], ['servo', 'Servomoteur', 17]],
     ex: [['Clignoter', () => `from machine import Pin
 import time
@@ -132,7 +132,7 @@ led = Pin("LED", Pin.OUT)
 
 while True:
     led.toggle()
-    time.sleep(0.5)`], ['Bouton', () => `from machine import Pin
+    time.sleep(0.5)`, 'La LED intégrée clignote. Change 0.5 en 0.1 dans le code, puis exécute.'], ['Bouton', () => `from machine import Pin
 import time
 
 led = Pin(15, Pin.OUT)
@@ -143,7 +143,7 @@ while True:
         led.on()
     else:
         led.off()
-    time.sleep_ms(20)`], ['Variateur', () => `from machine import Pin, PWM, ADC
+    time.sleep_ms(20)`, 'Appuie sur le bouton : la LED rouge s’allume.'], ['Variateur', () => `from machine import Pin, PWM, ADC
 import time
 
 led = PWM(Pin(15))
@@ -154,7 +154,7 @@ while True:
     mesure = potentiometre.read_u16()     # 0 à 65535
     led.duty_u16(mesure)
     print(round(mesure * 3.3 / 65535, 2), "V")
-    time.sleep(0.2)`], ['Servo', () => `from machine import Pin, PWM, ADC
+    time.sleep(0.2)`, 'Déplace le potentiomètre : la LED rouge change de force.'], ['Servo', () => `from machine import Pin, PWM, ADC
 import time
 
 servo = PWM(Pin(17))
@@ -167,9 +167,9 @@ def placer(angle):
 
 while True:
     placer(potentiometre.read_u16() / 65535 * 180)
-    time.sleep_ms(30)`]] },
+    time.sleep_ms(30)`, 'Déplace le potentiomètre : le bras du servo suit.']] },
   robot: { nom: 'Robot', dessin: 'robotique', langue: 'cpp', bits: 16, comps: [],
-    ex: [['Éviter les obstacles', () => EXPLORER], ['Avancer et tourner', () => lecon('robotique-1')]] }
+    ex: [['Éviter les obstacles', () => EXPLORER, 'Le robot explore seul et recule devant les obstacles.'], ['Avancer et tourner', () => lecon('robotique-1'), 'Ce robot suit des ordres fixes, sans capteur : il finit par heurter quelque chose.']] }
 };
 const POUR_LECON = { 'arduino-1': 'uno', 'arduino-2': 'uno', 'arduino-3': 'uno', 'arduino-4': 'uno', 'arduino-6': 'uno', 'esp32-1': 'esp32', 'esp32-2': 'esp32', 'esp32-3': 'esp32', 'raspberry-2': 'pi', 'robotique-1': 'robot', 'robotique-3': 'robot' };
 
@@ -331,22 +331,29 @@ function executer() {
   moi = course = Moteur.lancer(src, L, env, fini);
   rafraichir();
 }
+const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const conseil = t => { $('conseil').textContent = t ? 'À essayer : ' + t.replace(/ ([:;?!»])/g, '\u00a0$1') : ''; };
+const visible = () => !document.querySelector('[data-v=simulateurs]').hidden;
+// Le programme démarre tout seul à l'ouverture, sauf si le visiteur a demandé moins d'animations
+function ouvrir() { if (!course && !calme) executer(); }
 function choisir(id, code) {
   arreter(); carte = id; const C = CARTES_SIM[id]; B = {}; web = null; moniteur = ''; sale = true;
   [...$('sim-cartes').children].forEach((b, i) => b.setAttribute('aria-pressed', Object.keys(CARTES_SIM)[i] === id));
   $('exemple').innerHTML = (code ? '<option value="">Code de la leçon</option>' : '') + C.ex.map((e, i) => `<option value="${i}">${e[0]}</option>`).join('') + '<option value="moi">Mon code enregistré</option>';
   $('code-sim').value = code || C.ex[0][1](); $('langue').textContent = C.langue === 'python' ? 'Code Python' : 'Code C++ (Arduino)'; $('ligne').hidden = true;
-  etat('Prêt. Modifie le code si tu veux, puis exécute-le.'); banc(); rafraichir();
+  conseil(code ? 'modifie le code de la leçon, puis exécute-le.' : C.ex[0][2]); etat('Prêt : clique sur Exécuter.'); banc(); rafraichir(); if (visible()) ouvrir();
 }
 function init(dessins) {
   DES = dessins; $('sim-cartes').innerHTML = Object.values(CARTES_SIM).map(c => `<button type="button">${c.nom}</button>`).join('');
   [...$('sim-cartes').children].forEach((b, i) => b.onclick = () => choisir(Object.keys(CARTES_SIM)[i]));
-  $('exec').onclick = () => { executer(); if (course && innerWidth <= 900) $('banc').scrollIntoView({ block: 'start' }); }; $('stop').onclick = arreter;
-  $('exemple').onchange = () => { const v = $('exemple').value; if (v === '') return; arreter(); $('ligne').hidden = true; let m = null; if (v === 'moi') { try { m = localStorage.getItem(cle()); } catch { } if (!m) { etat('Tu n’as pas encore enregistré de code pour cette carte.', 'err'); return; } } $('code-sim').value = m || CARTES_SIM[carte].ex[v][1](); etat('Code chargé. Clique sur Exécuter.'); };
+$('exec').onclick = executer; $('exec2').onclick = () => { executer(); if (innerWidth <= 900) $('banc').scrollIntoView({ block: 'start' }); };
+  $('stop').onclick = arreter;
+  $('exemple').onchange = () => { const v = $('exemple').value; if (v === '') return; arreter(); $('ligne').hidden = true; let m = null; if (v === 'moi') { try { m = localStorage.getItem(cle()); } catch { } if (!m) { etat('Tu n’as pas encore enregistré de code pour cette carte.', 'err'); return; } } $('code-sim').value = m || CARTES_SIM[carte].ex[v][1](); conseil(v === 'moi' ? '' : CARTES_SIM[carte].ex[v][2]); executer(); };
+  $('code-sim').oninput = () => etat('Code modifié : clique sur Exécuter pour l’essayer.');
   $('garder').onclick = () => { try { localStorage.setItem(cle(), $('code-sim').value); etat('Code enregistré dans ce navigateur, pour cette carte.', 'ok'); } catch { etat('Ce navigateur refuse l’enregistrement.', 'err'); } };
   $('code-sim').onkeydown = e => { if (e.key !== 'Enter' || e.isComposing) return; if (e.ctrlKey || e.metaKey) { e.preventDefault(); executer(); return; } const z = e.target, l = z.value.slice(0, z.selectionStart).split('\n').pop(), d = /^\s*/.exec(l)[0] + (/[{:]\s*$/.test(l) ? (CARTES_SIM[carte].langue === 'python' ? '    ' : '  ') : ''); if (!d) return; e.preventDefault(); z.setRangeText('\n' + d, z.selectionStart, z.selectionEnd, 'end'); };
   choisir('uno');
 }
 const pourLecon = id => { choisir(POUR_LECON[id], id === 'robotique-3' ? EXPLORER : lecon(id)); };
-return { init, choisir, arreter, pourLecon, accepte: id => Object.hasOwn(POUR_LECON, id), cartes: CARTES_SIM };
+return { init, choisir, ouvrir, arreter, pourLecon, accepte: id => Object.hasOwn(POUR_LECON, id), cartes: CARTES_SIM };
 })();

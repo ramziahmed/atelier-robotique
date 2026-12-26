@@ -1,9 +1,13 @@
+/* Couleurs de secours pour les navigateurs anciens */
+:root{--bg:#fff;--ink:#10292c;--soft:#4b6265;--line:#cfdcdc;--sun:#ffc93c;--sunink:#10292c;--panel:#eef6f5;--link:#00656b;--btn:#10292c;--btnink:#fff;--ok:#00656b;--no:#b8174a;--arduino:#00727a;--esp32:#34343c;--raspberry:#b8174a;--robotique:#b83d0b;--code:#0c2528}
+@supports (color:light-dark(#fff,#000)){
 :root{color-scheme:light dark;
 --bg:light-dark(#fff,#0d1d1f);--ink:light-dark(#10292c,#eaf4f3);--soft:light-dark(#4b6265,#a9c0c0);--line:light-dark(#cfdcdc,#2a4346);
 --sun:light-dark(#ffc93c,#0f4b50);--sunink:light-dark(#10292c,#f3fbfa);--panel:light-dark(#eef6f5,#15292c);
 --link:light-dark(#00656b,#6fd3d6);--btn:light-dark(#10292c,#ffc93c);--btnink:light-dark(#fff,#10292c);
 --arduino:#00727a;--esp32:#34343c;--raspberry:#b8174a;--robotique:#b83d0b;
 --code:#0c2528;--ok:light-dark(#00656b,#6fd3d6);--no:light-dark(#b8174a,#ff93b2)}
+}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -109,3 +113,13 @@ textarea{display:block;width:100%;height:440px;resize:vertical;padding:14px;bord
 @media(max-width:860px){.top{display:block;position:static;padding-bottom:6px}.top nav{flex-wrap:wrap;gap:0;margin-inline:-12px;overflow:visible}.top nav a{padding:10px 11px;min-height:44px}html{scroll-padding-top:12px}}
 /* Vraies couvertures */
 .couv:has(img){aspect-ratio:auto;background:none!important;box-shadow:6px 8px 0 var(--line)}.couv img{display:block;height:auto}.mini{display:flex;gap:16px;align-items:center;margin:0}.mini img{width:84px;flex:none;border-radius:4px}
+/* Barre de commande du simulateur, toujours visible */
+.commandes{position:sticky;top:57px;z-index:4;display:grid;grid-template-columns:minmax(180px,320px) auto auto minmax(0,1fr);gap:10px;align-items:center;padding:10px max(5vw,16px,calc((100vw - 1240px)/2));background:var(--bg);border-bottom:1px solid var(--line)}
+.commandes #etat{margin:0;min-height:0}#conseil{font-weight:600;min-height:1.55em}#banc{scroll-margin-top:130px}
+@media(max-width:860px){.commandes{top:0;grid-template-columns:1fr auto auto}.commandes .btn{padding:8px 14px}.commandes #etat{grid-column:1/-1;font-size:15px}}
+@media(max-width:460px){.commandes{grid-template-columns:1fr 1fr}.commandes select{grid-column:1/-1}.commandes .btn{justify-content:center}}
+/* Simulateur : les composants visibles dès l'ouverture */
+[data-v=simulateurs] .tete{padding-block:20px}[data-v=simulateurs] .tete h1{font-size:clamp(26px,3vw,36px);margin-bottom:.3em}[data-v=simulateurs] .tete p{margin-bottom:12px}
+[data-v=simulateurs]>.band:last-child{padding-top:18px}#conseil{margin-bottom:10px}
+#banc{display:flex;flex-direction:column}.photo{order:2}.photo svg{margin:16px 0 0;max-height:150px}
+@media(max-width:640px){[data-v=simulateurs] .tete{padding-block:14px}[data-v=simulateurs] .tete p{display:none}#sim-cartes{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#sim-cartes button{flex:none}.commandes{padding-block:8px}#conseil{font-size:15px}}

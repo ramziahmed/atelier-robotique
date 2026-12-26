@@ -4,9 +4,14 @@
 <meta charset="utf-8">
 <title>Atelier Robotique</title>
 <meta name="claude:search" content="Plateforme éducative en français pour apprendre Arduino, ESP32, Raspberry Pi et la robotique. On y suit des leçons avec câblage, code et quiz, on écrit et exécute du code sur des cartes simulées et un robot virtuel, on choisit des projets, on utilise des calculateurs et on trouve des livres. Site de cours jaune et bleu-vert avec une carte Arduino dessinée. Aussi : cours de robotique, tutoriels électronique, e-learning.">
+<script>
+// Compatibilité avec les navigateurs un peu anciens
+if (!Object.hasOwn) Object.hasOwn = function (o, k) { return Object.prototype.hasOwnProperty.call(o, k); };
+if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', { value: function (i) { return this[i < 0 ? this.length + i : i]; } });
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Saira:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=6">
+<link rel="stylesheet" href="css/style.css?v=8">
 </head>
 <body>
 <header class="top">
@@ -99,14 +104,13 @@
 
 <section data-v="simulateurs" hidden>
   <div class="tete band"><h1>Simulateurs</h1><p>Écris un vrai programme et regarde la carte réagir, sans matériel.</p><div class="tabs" id="sim-cartes" role="group" aria-label="Choisir une carte"></div></div>
+  <div class="commandes"><select id="exemple" aria-label="Programme à exécuter"></select><button class="btn" id="exec" type="button">Exécuter</button><button class="btn alt" id="stop" type="button" disabled>Arrêter</button><p id="etat" role="status">Chargement du simulateur…</p></div>
   <div class="band"><div class="atelier">
-    <div id="banc"></div>
+    <div><p id="conseil"></p><div id="banc"></div></div>
     <div class="ed">
-      <label for="exemple">Programme</label><select id="exemple"></select>
       <label for="code-sim" id="langue">Code</label>
       <textarea id="code-sim" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" rows="20"></textarea>
-      <div class="btns"><button class="btn" id="exec" type="button">Exécuter</button><button class="btn alt" id="stop" type="button" disabled>Arrêter</button><button class="btn alt" id="garder" type="button">Enregistrer</button></div>
-      <p id="etat" role="status"></p><pre id="ligne" hidden></pre>
+      <pre id="ligne" hidden></pre><div class="btns"><button class="btn" id="exec2" type="button">Exécuter mon code</button><button class="btn alt" id="garder" type="button">Enregistrer</button></div>
       <h2>Moniteur série</h2><pre id="moniteur" tabindex="0" aria-label="Messages du programme"></pre>
     </div></div>
     <p class="fin">Ce simulateur comprend l’essentiel du C++ Arduino et de Python, pas toutes les bibliothèques. Il ne remplace pas un essai sur une vraie carte.</p>
@@ -127,8 +131,8 @@
 <script src="js/cours.js?v=3"></script>
 <script src="js/livres.js?v=6"></script>
 <script src="js/moteur.js?v=3"></script>
-<script src="js/simulateur.js?v=3"></script>
-<script src="js/app.js?v=5"></script>
+<script src="js/simulateur.js?v=4"></script>
+<script src="js/app.js?v=6"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

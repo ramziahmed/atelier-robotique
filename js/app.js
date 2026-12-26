@@ -190,6 +190,7 @@ function aller(debut) {
   if (v !== 'simulateurs') Simu.arreter();
   if (l) montrerLecon(l);
   document.querySelectorAll('main>[data-v]').forEach(s => s.hidden = s.dataset.v !== v);
+  if (v === 'simulateurs') Simu.ouvrir();
   document.querySelectorAll('.top nav a').forEach(a => a.hash === '#' + (l ? 'cours' : v) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   if (debut !== true) { scrollTo(0, 0); $('main').focus({ preventScroll: true }); }
 }
