@@ -29,6 +29,10 @@ Dans le dépôt : **Settings > Pages**, source **Deploy from a branch**, branche
 
 Pour ajouter une leçon, copie un bloc `{ ... }` dans `LECONS`, place-le dans son parcours et donne-lui un `id` unique (minuscules, chiffres et tirets).
 
+## Après une modification
+
+Dans `index.html`, augmente le numéro `?v=3` du fichier modifié (`?v=4`, etc.). Les visiteurs reçoivent ainsi la nouvelle version tout de suite, au lieu d'une copie gardée par leur navigateur.
+
 ## Ajouter un livre payant
 
 Remplis un bloc dans `js/livres.js` avec le lien de ta page de paiement. Ne dépose jamais le PDF d'un livre payant dans ce dépôt : il est public.
