@@ -942,10 +942,10 @@ const PROJETS = [
 ];
 
 const CARTES = [
-  { nom: 'Arduino UNO R3', dessin: 'arduino', role: 'Apprendre et piloter des composants', puce: 'ATmega328P, 16 MHz', ram: '2 Ko', tension: '5 V', reseau: 'Aucun', langage: 'C++ (Arduino)', choisir: 'pour débuter, ou pour un montage simple et robuste.', eviter: 'il te faut du Wi-Fi, du son ou des images.' },
-  { nom: 'ESP32 DevKit', dessin: 'esp32', role: 'Objets connectés', puce: 'Xtensa double cœur, 240 MHz', ram: '520 Ko', tension: '3,3 V', reseau: 'Wi-Fi 2,4 GHz, Bluetooth', langage: 'C++ ou MicroPython', choisir: 'pour le Wi-Fi, le Bluetooth ou un projet sur batterie.', eviter: 'tes modules envoient du 5 V et tu n’as pas d’adaptateur.' },
-  { nom: 'Raspberry Pi 5', dessin: 'raspberry', role: 'Ordinateur complet', puce: 'Cortex-A76 quatre cœurs, 2,4 GHz', ram: '1 à 16 Go selon version', tension: '3,3 V', reseau: 'Wi-Fi, Bluetooth, Ethernet', langage: 'Python et tout Linux', choisir: 'pour la caméra, l’IA, un serveur ou un écran.', eviter: 'le projet vit sur piles ou exige un temps réel strict.' },
-  { nom: 'Raspberry Pi Pico W', dessin: 'esp32', role: 'Microcontrôleur en Python', puce: 'RP2040 double cœur, 133 MHz', ram: '264 Ko', tension: '3,3 V', reseau: 'Wi-Fi 2,4 GHz, Bluetooth', langage: 'MicroPython ou C++', choisir: 'pour programmer une petite carte en Python.', eviter: 'tu veux Linux : malgré son nom, ce n’est pas un ordinateur.' }
+  { nom: 'Arduino UNO R3', sim: 'uno', dessin: 'arduino', role: 'Apprendre et piloter des composants', puce: 'ATmega328P, 16 MHz', ram: '2 Ko', tension: '5 V', reseau: 'Aucun', langage: 'C++ (Arduino)', choisir: 'pour débuter, ou pour un montage simple et robuste.', eviter: 'il te faut du Wi-Fi, du son ou des images.' },
+  { nom: 'ESP32 DevKit', sim: 'esp32', dessin: 'esp32', role: 'Objets connectés', puce: 'Xtensa double cœur, 240 MHz', ram: '520 Ko', tension: '3,3 V', reseau: 'Wi-Fi 2,4 GHz, Bluetooth', langage: 'C++ ou MicroPython', choisir: 'pour le Wi-Fi, le Bluetooth ou un projet sur batterie.', eviter: 'tes modules envoient du 5 V et tu n’as pas d’adaptateur.' },
+  { nom: 'Raspberry Pi 5', sim: 'pi', dessin: 'raspberry', role: 'Ordinateur complet', puce: 'Cortex-A76 quatre cœurs, 2,4 GHz', ram: '1 à 16 Go selon version', tension: '3,3 V', reseau: 'Wi-Fi, Bluetooth, Ethernet', langage: 'Python et tout Linux', choisir: 'pour la caméra, l’IA, un serveur ou un écran.', eviter: 'le projet vit sur piles ou exige un temps réel strict.' },
+  { nom: 'Raspberry Pi Pico W', sim: 'pico', dessin: 'esp32', role: 'Microcontrôleur en Python', puce: 'RP2040 double cœur, 133 MHz', ram: '264 Ko', tension: '3,3 V', reseau: 'Wi-Fi 2,4 GHz, Bluetooth', langage: 'MicroPython ou C++', choisir: 'pour programmer une petite carte en Python.', eviter: 'tu veux Linux : malgré son nom, ce n’est pas un ordinateur.' }
 ];
 
 const GLOSSAIRE = [

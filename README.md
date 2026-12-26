@@ -3,7 +3,8 @@
 Plateforme éducative en français pour apprendre Arduino, ESP32, Raspberry Pi et la robotique.
 
 - 28 leçons : idée, matériel, branchements, code, défi et quiz
-- un simulateur Arduino sur la page d'accueil
+- 5 simulateurs où l'élève écrit son code : Arduino UNO, ESP32, Raspberry Pi, Pico W et un robot
+- une page pour les livres payants
 - 8 projets, un comparatif de cartes, 5 calculateurs et un glossaire
 
 ## Ouvrir le site
@@ -19,11 +20,18 @@ Dans le dépôt : **Settings > Pages**, source **Deploy from a branch**, branche
 | Fichier | Contenu |
 |---|---|
 | `js/cours.js` | Leçons, projets, cartes et glossaire |
-| `js/app.js` | Simulateur, navigation, quiz et calculateurs |
+| `js/livres.js` | Livres payants : titre, prix et lien d'achat |
+| `js/simulateur.js` | Cartes virtuelles, exemples et robot |
+| `js/moteur.js` | Interpréteur C++ Arduino et Python des simulateurs |
+| `js/app.js` | Accueil, navigation, quiz et calculateurs |
 | `css/style.css` | Couleurs et mise en page |
 | `index.html` | Structure des pages |
 
 Pour ajouter une leçon, copie un bloc `{ ... }` dans `LECONS`, place-le dans son parcours et donne-lui un `id` unique (minuscules, chiffres et tirets).
+
+## Ajouter un livre payant
+
+Remplis un bloc dans `js/livres.js` avec le lien de ta page de paiement. Ne dépose jamais le PDF d'un livre payant dans ce dépôt : il est public.
 
 ## État des codes
 

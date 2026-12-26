@@ -4,7 +4,7 @@ const esc = s => String(s).replace(/[&<>"']/g, m => `&#${m.charCodeAt(0)};`);
 const fr = (n, d = 2) => n.toLocaleString('fr-FR', { maximumFractionDigits: d });
 // Espaces insécables devant : ; ? ! » dans les textes (jamais dans le code des leçons)
 const insecable = o => { for (const k in o) if (k !== 'code') typeof o[k] === 'string' ? o[k] = o[k].replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : typeof o[k] === 'object' && insecable(o[k]); };
-[PARCOURS, LECONS, PROJETS, CARTES, GLOSSAIRE].forEach(insecable);
+[PARCOURS, LECONS, PROJETS, CARTES, GLOSSAIRE, LIVRES].forEach(insecable);
 const nomP = id => PARCOURS.find(p => p.id === id).nom;
 
 // ---------- Progression, gardée dans ce navigateur ----------
@@ -115,7 +115,7 @@ const filtrer = i => { [...$('filtres').children].forEach((b, k) => b.setAttribu
 [...$('filtres').children].forEach((b, i) => b.onclick = () => filtrer(i)); filtrer(0);
 
 // ---------- Cartes et glossaire ----------
-$('boards').innerHTML = CARTES.map(b => `<article class="board"><div>${DESSINS[b.dessin].replace('>ESP32<', b.nom.includes('Pico') ? '>PICO W<' : '>ESP32<')}</div><div><h2>${b.nom}</h2><p>${b.role}</p><dl>${[['Processeur', b.puce], ['Mémoire vive', b.ram], ['Tension des broches', b.tension], ['Réseau', b.reseau], ['Langage', b.langage]].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl><p><b>Choisis-la</b> ${b.choisir}</p><p><b>Évite-la si</b> ${b.eviter}</p></div></article>`).join('');
+$('boards').innerHTML = CARTES.map(b => `<article class="board"><div>${DESSINS[b.dessin].replace('>ESP32<', b.nom.includes('Pico') ? '>PICO W<' : '>ESP32<')}</div><div><h2>${b.nom}</h2><p>${b.role}</p><dl>${[['Processeur', b.puce], ['Mémoire vive', b.ram], ['Tension des broches', b.tension], ['Réseau', b.reseau], ['Langage', b.langage]].map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl><p><b>Choisis-la</b> ${b.choisir}</p><p><b>Évite-la si</b> ${b.eviter}</p><p><a href="#sim-${b.sim}">Essayer cette carte dans le simulateur</a></p></div></article>`).join('');
 const plat = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const majMots = () => { const q = plat($('mot').value.trim()); $('defs').innerHTML = GLOSSAIRE.filter(g => plat(g.join(' ')).includes(q)).map(g => `<div><dt>${g[0]}</dt><dd>${g[1]}</dd></div>`).join('') || '<div><dd>Aucun mot trouvé. Essaie un terme plus court.</dd></div>'; };
 $('mot').oninput = majMots; majMots();
@@ -136,12 +136,13 @@ function montrerLecon(l) {
   const i = LECONS.indexOf(l), av = LECONS[i - 1], ap = LECONS[i + 1], z = $('lecon');
   z.innerHTML = `<div class="lt band" style="background:var(--${l.p})"><p><a href="#cours">Cours</a> · ${nomP(l.p)} · ${l.duree} min</p><h1 tabindex="-1">${l.titre}</h1><p>${l.but}</p></div>
 <div class="band"><div class="lec"><div><section><h2>L’idée</h2>${l.idee.map(x => `<p>${x}</p>`).join('')}</section><section><h2>Matériel</h2><ul>${l.materiel.map(x => `<li>${x}</li>`).join('')}</ul></section><section><h2>${l.titreFils || 'Branchements'}</h2>${l.fils.map(f => `<div class="fil"><span>${f[0]}</span><i style="background:${f[2]}"></i><span>${f[1]}</span></div>`).join('')}</section></div>
-<div><section><div class="codeh"><h2>${l.langue === 'bash' ? 'Commandes' : 'Code'}</h2><button class="lien" id="copier" type="button">Copier</button></div><pre tabindex="0">${colorer(l.code, l.langue)}</pre></section>
+<div><section><div class="codeh"><h2>${l.langue === 'bash' ? 'Commandes' : 'Code'}</h2><button class="lien" id="copier" type="button">Copier</button></div>${Simu.accepte(l.id) ? '<p><button class="btn" id="essai" type="button">Essayer dans le simulateur</button></p>' : ''}<pre tabindex="0">${colorer(l.code, l.langue)}</pre></section>
 <div class="note"><h3>À surveiller</h3><p>${l.piege}</p></div><div class="note"><h3>Défi</h3><p>${l.defi}</p></div>
 <section class="quiz"><h2>Vérifie que tu as compris</h2><p>${l.quiz.q}</p>${l.quiz.r.map(r => `<button type="button">${r}</button>`).join('')}<p id="verdict" role="status"></p></section></div></div>
 <div class="suite"><button class="btn" id="fini" type="button"></button>${av ? `<a class="btn alt" href="#${av.id}">Leçon précédente</a>` : ''}${ap ? `<a class="btn alt" href="#${ap.id}">Suivante : ${ap.titre}</a>` : ''}</div></div>`;
   const etat = () => $('fini').textContent = faits.includes(l.id) ? 'Terminée, annuler' : 'Marquer comme terminée'; etat();
   $('fini').onclick = () => { faits = faits.includes(l.id) ? faits.filter(x => x !== l.id) : [...faits, l.id]; sauver(); etat(); majCours(); };
+  if ($('essai')) $('essai').onclick = () => { location.hash = 'simulateurs'; Simu.pourLecon(l.id); };
   $('copier').onclick = async e => { const b = e.target; try { await navigator.clipboard.writeText(l.code); b.textContent = 'Copié'; } catch { b.textContent = 'Copie refusée : sélectionne le code'; } setTimeout(() => b.textContent = 'Copier', 2500); };
   const R = [...z.querySelectorAll('.quiz button')];
   R.forEach((b, k) => b.onclick = () => { const ok = k === l.quiz.bon; b.className = ok ? 'ok' : 'no'; $('verdict').textContent = ok ? 'Exact. ' + l.quiz.e : 'Pas encore. Relis « L’idée » et essaie une autre réponse.'; if (ok) R.forEach(x => x.disabled = true); });
@@ -170,11 +171,20 @@ function calculer() {
 }
 document.querySelectorAll('.tools form').forEach(f => { f.oninput = calculer; f.onsubmit = e => e.preventDefault(); }); calculer();
 
+// ---------- Livres ----------
+const sur = u => /^https:\/\//.test(u || '');
+$('rayon').innerHTML = LIVRES.length ? LIVRES.map(b => `<article class="livre"><div class="couv" style="background:var(--${PARCOURS.some(p => p.id === b.parcours) ? b.parcours : 'arduino'})">${b.couverture ? `<img src="${esc(b.couverture)}" alt="Couverture de ${esc(b.titre)}">` : `<b>${esc(b.titre)}</b>${DESSINS[b.parcours] || DESSINS.robotique}`}</div><div><h2>${esc(b.titre)}</h2><p>${esc(b.description)}</p>${b.details ? `<p>${esc(b.details)}</p>` : ''}<p class="prix">${esc(b.prix)}</p><p class="btns">${sur(b.acheter) ? `<a class="btn" href="${esc(b.acheter)}" rel="noopener">Acheter</a>` : '<b>Bientôt en vente</b>'}${sur(b.extrait) ? `<a class="btn alt" href="${esc(b.extrait)}" rel="noopener">Lire un extrait</a>` : ''}</p><p><small>Le paiement se fait sur le site du vendeur.</small></p></div></article>`).join('')
+  : `<div class="livre"><div class="couv" style="background:var(--robotique)"><b>Bientôt</b>${DESSINS.robotique}</div><div><h2>Les premiers livres arrivent bientôt</h2><p>En attendant, les ${LECONS.length} leçons du site sont gratuites.</p><p class="btns"><a class="btn" href="#cours">Voir les cours</a></p></div></div>`;
+
+Simu.init(DESSINS);
+
 // ---------- Navigation ----------
 function aller(debut) {
   const h = location.hash.slice(1), l = LECONS.find(x => x.id === h);
   if (h === 'main') return;
-  const v = l ? 'lecon' : document.querySelector(`main>[data-v="${CSS.escape(h)}"]`) && h !== 'lecon' ? h : 'accueil';
+  const sim = h.startsWith('sim-') && Object.hasOwn(Simu.cartes, h.slice(4)); if (sim) Simu.choisir(h.slice(4));
+  const v = l ? 'lecon' : sim ? 'simulateurs' : document.querySelector(`main>[data-v="${CSS.escape(h)}"]`) && h !== 'lecon' ? h : 'accueil';
+  if (v !== 'simulateurs') Simu.arreter();
   if (l) montrerLecon(l);
   document.querySelectorAll('main>[data-v]').forEach(s => s.hidden = s.dataset.v !== v);
   document.querySelectorAll('.top nav a').forEach(a => a.hash === '#' + (l ? 'cours' : v) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));

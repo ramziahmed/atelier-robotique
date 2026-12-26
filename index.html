@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Atelier Robotique</title>
-<meta name="claude:search" content="Plateforme éducative en français pour apprendre Arduino, ESP32, Raspberry Pi et la robotique. On y suit des leçons avec câblage, code et quiz, on essaie un simulateur de carte Arduino, on choisit des projets et on utilise des calculateurs d'électronique. Site de cours jaune et bleu-vert avec une carte Arduino dessinée. Aussi : cours de robotique, tutoriels électronique, e-learning.">
+<meta name="claude:search" content="Plateforme éducative en français pour apprendre Arduino, ESP32, Raspberry Pi et la robotique. On y suit des leçons avec câblage, code et quiz, on écrit et exécute du code sur des cartes simulées et un robot virtuel, on choisit des projets, on utilise des calculateurs et on trouve des livres. Site de cours jaune et bleu-vert avec une carte Arduino dessinée. Aussi : cours de robotique, tutoriels électronique, e-learning.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Saira:wght@600;700&display=swap">
 <link rel="stylesheet" href="css/style.css">
@@ -11,7 +11,7 @@
 <body>
 <header class="top">
   <a class="logo" href="#accueil"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="24" height="18" rx="5" fill="currentColor"/><path d="M16 9V4" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="4" r="3" fill="currentColor"/><circle cx="11.5" cy="17" r="3" class="eye"/><circle cx="20.5" cy="17" r="3" class="eye"/></svg>Atelier Robotique</a>
-  <nav class="scroll" aria-label="Navigation principale"><a href="#cours">Cours</a><a href="#projets">Projets</a><a href="#cartes">Cartes</a><a href="#outils">Outils</a><a href="#glossaire">Glossaire</a></nav>
+  <nav class="scroll" aria-label="Navigation principale"><a href="#cours">Cours</a><a href="#simulateurs">Simulateurs</a><a href="#projets">Projets</a><a href="#cartes">Cartes</a><a href="#outils">Outils</a><a href="#glossaire">Glossaire</a><a href="#livres">Livres</a></nav>
 </header>
 
 <main id="main" tabindex="-1">
@@ -96,13 +96,37 @@
   <div class="band"><dl id="defs"></dl></div>
 </section>
 
+<section data-v="simulateurs" hidden>
+  <div class="tete band"><h1>Simulateurs</h1><p>Écris un vrai programme et regarde la carte réagir, sans matériel.</p><div class="tabs" id="sim-cartes" role="group" aria-label="Choisir une carte"></div></div>
+  <div class="band"><div class="atelier">
+    <div id="banc"></div>
+    <div class="ed">
+      <label for="exemple">Programme</label><select id="exemple"></select>
+      <label for="code-sim" id="langue">Code</label>
+      <textarea id="code-sim" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" rows="20"></textarea>
+      <div class="btns"><button class="btn" id="exec" type="button">Exécuter</button><button class="btn alt" id="stop" type="button" disabled>Arrêter</button><button class="btn alt" id="garder" type="button">Enregistrer</button></div>
+      <p id="etat" role="status"></p><pre id="ligne" hidden></pre>
+      <h2>Moniteur série</h2><pre id="moniteur" tabindex="0" aria-label="Messages du programme"></pre>
+    </div></div>
+    <p class="fin">Ce simulateur comprend l’essentiel du C++ Arduino et de Python, pas toutes les bibliothèques. Il ne remplace pas un essai sur une vraie carte.</p>
+  </div>
+</section>
+
+<section data-v="livres" hidden>
+  <div class="tete band"><h1>Livres</h1><p>Pour aller plus loin que les leçons gratuites du site.</p></div>
+  <div class="band"><div id="rayon"></div></div>
+</section>
+
 <section data-v="lecon" hidden id="lecon"></section>
 </main>
 
 <footer class="band"><div><b>Atelier Robotique</b><p>Débranche toujours l’alimentation avant de modifier un câblage. Ne travaille jamais sur le 230 V. Ne laisse pas une batterie lithium charger sans surveillance.</p></div>
-<nav aria-label="Pied de page"><a href="#cours">Cours</a><a href="#projets">Projets</a><a href="#cartes">Cartes</a><a href="#outils">Outils</a><a href="#glossaire">Glossaire</a></nav></footer>
+<nav aria-label="Pied de page"><a href="#cours">Cours</a><a href="#simulateurs">Simulateurs</a><a href="#projets">Projets</a><a href="#cartes">Cartes</a><a href="#outils">Outils</a><a href="#glossaire">Glossaire</a><a href="#livres">Livres</a></nav></footer>
 
 <script src="js/cours.js"></script>
+<script src="js/livres.js"></script>
+<script src="js/moteur.js"></script>
+<script src="js/simulateur.js"></script>
 <script src="js/app.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
