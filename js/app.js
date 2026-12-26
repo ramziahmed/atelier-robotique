@@ -191,14 +191,16 @@ function aller(debut) {
   const h = location.hash.slice(1), l = LECONS.find(x => x.id === h);
   if (h === 'main') return;
   const sim = h.startsWith('sim-') && Object.hasOwn(Simu.cartes, h.slice(4)); if (sim) Simu.choisir(h.slice(4));
-  const v = l ? 'lecon' : sim ? 'simulateurs' : document.querySelector(`main>[data-v="${CSS.escape(h)}"]`) && h !== 'lecon' ? h : 'accueil';
+  const rob = h.startsWith('robot-') && Robots.existe(h.slice(6)); if (rob) Robots.choisir(h.slice(6));
+  const v = l ? 'lecon' : sim ? 'simulateurs' : rob ? 'robots' : document.querySelector(`main>[data-v="${CSS.escape(h)}"]`) && h !== 'lecon' ? h : 'accueil';
   if (v !== 'simulateurs') Simu.arreter();
   if (v !== 'robots') Robots.quitter();
   if (l) montrerLecon(l);
+  const avant = document.querySelector('main>[data-v=robots]').hidden;
   document.querySelectorAll('main>[data-v]').forEach(s => s.hidden = s.dataset.v !== v);
   if (v === 'simulateurs') Simu.ouvrir();
   document.querySelectorAll('.top nav a').forEach(a => a.hash === '#' + (l ? 'cours' : v) ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
-  if (debut !== true) { scrollTo(0, 0); $('main').focus({ preventScroll: true }); }
+  if (debut !== true) { if (rob && !avant) $('robots-choix').scrollIntoView(); else scrollTo(0, 0); $('main').focus({ preventScroll: true }); }
 }
 addEventListener('hashchange', aller); majCours(); aller(true);
 }

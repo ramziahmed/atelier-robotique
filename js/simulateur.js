@@ -181,7 +181,7 @@ const compDe = p => CARTES_SIM[carte].comps.find(c => String(c[2]) === String(p)
 const dire = t => { moniteur = (moniteur + t).slice(-6000); sale = true; };
 const note = t => { if (!B.notes) B.notes = new Set(); if (B.notes.has(t)) return; B.notes.add(t); dire((moniteur && !moniteur.endsWith('\n') ? '\n' : '') + 'Simulateur : ' + t + '\n'); };
 const MOTEUR = { 5: 1, 6: 1, 7: 1, 8: 1, 11: 1, 12: 1, 3: 1, 4: 1 };
-function broche(p) { if (p instanceof Fl) p = p.n; if (p === 14 && carte === 'uno') p = 'A0'; const max = { uno: 19, robot: 19, esp32: 39, pi: 27, pico: 28 }[carte];
+function broche(p) { if (p instanceof Fl) p = p.n; if (p >= 14 && p <= 19 && (carte === 'uno' || carte === 'robot')) p = 'A' + (p - 14); const max = { uno: 19, robot: 19, esp32: 39, pi: 27, pico: 28 }[carte];
   if (typeof p === 'number' && (p < 0 || p > max)) throw new Erreur(`la broche ${p} n’existe pas sur cette carte`);
   if (!B[p]) { B[p] = { n: p, mode: '', v: 0 }; if (!(carte === 'robot' ? MOTEUR[p] : compDe(p))) note(`rien n’est branché sur la broche ${p}.`); } return B[p]; }
 const lireN = b => { const c = compDe(b.n); if (b.mode === 'OUTPUT') return b.v > 0 ? 1 : 0; if (c && c[0] === 'bouton') { if (b.pull) return entrees.bouton ? 0 : 1; note(`sans résistance de tirage (pull-up), l’entrée ${b.n} lit n’importe quoi quand le bouton est relâché.`); return entrees.bouton ? 0 : Math.random() > .5 ? 1 : 0; } if (c && c[0] === 'pot') return entrees.pot > .5 ? 1 : 0; return 0; };
@@ -192,7 +192,7 @@ const alea = (a, b) => a + Math.floor(Math.random() * Math.max(1, b - a));
 function communsC(dire, ms) {
   const nombreTxt = (v, base) => base instanceof Fl || typeof base === 'number' ? (v instanceof Fl ? v.n.toFixed(nb(base)) : Math.trunc(nb(v)).toString(Math.min(36, Math.max(2, nb(base)))).toUpperCase()) : texte(v);
   const M1 = f => ([x]) => new Fl(f(nb(x)));
-  return { HIGH: 1, LOW: 0, INPUT: 'INPUT', OUTPUT: 'OUTPUT', INPUT_PULLUP: 'PULLUP', A0: 'A0', A1: 'A1', A2: 'A2', A3: 'A3', A4: 'A4', A5: 'A5', PI: new Fl(Math.PI), HEX: 16, DEC: 10, BIN: 2, OCT: 8,
+  return { HIGH: 1, LOW: 0, INPUT: 'INPUT', OUTPUT: 'OUTPUT', INPUT_PULLUP: 'PULLUP', A0: 14, A1: 15, A2: 16, A3: 17, A4: 18, A5: 19, PI: new Fl(Math.PI), HEX: 16, DEC: 10, BIN: 2, OCT: 8,
     delay: ([t]) => ({ attendre: Math.max(0, nb(t)) }), delayMicroseconds: ([t]) => nb(t) > 2000 ? { attendre: nb(t) / 1000 } : null,
     millis: () => Math.floor(ms()), micros: () => Math.floor(ms() * 1000),
     map: ([x, a, b, c, d]) => { const [v, e, f, h, i] = [x, a, b, c, d].map(k => Math.trunc(nb(k))); if (e === f) throw new Erreur('map() : les deux premières limites sont égales'); return Math.trunc((v - e) * (i - h) / (f - e)) + h; },
@@ -207,7 +207,7 @@ function envC() {
   const sortie = (p, v) => { const b = broche(p); if (b.mode !== 'OUTPUT') { note(`la broche ${b.n} n’est pas réglée en sortie : ajoute pinMode(${b.n}, OUTPUT) dans setup().`); if (b.mode) return; b.mode = 'OUTPUT'; b.v = Math.min(v, .08); return; } b.v = v; };
   const servos = () => Object.values(B).some(b => b && b.servo);
   const g = {
-    ...communsC(dire, ms), LED_BUILTIN: esp ? 2 : 13,
+    ...communsC(dire, ms), LED_BUILTIN: esp ? 2 : 13, ...(esp ? { A0: 36, A3: 39, A4: 32, A5: 33 } : {}),
     pinMode: ([p, m]) => { const b = broche(p); b.mode = m === 'PULLUP' ? 'INPUT' : m; b.pull = m === 'PULLUP'; },
     digitalWrite: ([p, v]) => { const b = broche(p); if (carte === 'robot' && nb(b.n) === 3) b.trig = true; sortie(p, vrai(v) ? 1 : 0); },
     digitalRead: ([p]) => lireN(broche(p)),

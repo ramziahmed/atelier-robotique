@@ -11,7 +11,7 @@ if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', { value: f
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Saira:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=10">
+<link rel="stylesheet" href="css/style.css?v=11">
 </head>
 <body>
 <header class="top">
@@ -45,7 +45,7 @@ if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', { value: f
     <div class="grid" id="apercu"></div>
     <p><a href="#projets">Voir les 8 projets</a></p>
   </div>
-  <div class="band"><div class="accueil-robot"><a href="#robots"><img src="videos/robot-bluetooth.jpg" alt="Robot à deux roues piloté par un téléphone" loading="lazy" width="720" height="1280"></a><div><h2>Câble et pilote ton premier robot</h2><p>Relie les moteurs, le pilote, le Bluetooth et les piles sur la table de câblage. Si un fil est faux, le robot réagit comme le vrai.</p><p><a class="btn" href="#robots">Construire le robot Bluetooth</a></p></div></div></div>
+  <div class="band"><h2>Construis 4 voitures robots</h2><p>Câble chaque robot à l’écran, allume-le et essaie son code. Si un fil est faux, le robot réagit comme le vrai.</p><div class="quatre"><a href="#robot-telecommandee"><img src="images/voiture-telecommandee.jpg" alt="" loading="lazy" width="909" height="1114"><b>Télécommandée</b></a><a href="#robot-bluetooth"><img src="images/voiture-bluetooth.jpg" alt="" loading="lazy" width="909" height="1114"><b>Bluetooth</b></a><a href="#robot-suiveuse"><img src="images/voiture-suiveuse.jpg" alt="" loading="lazy" width="909" height="1124"><b>Suiveuse de ligne</b></a><a href="#robot-obstacles"><img src="images/voiture-obstacles.jpg" alt="" loading="lazy" width="909" height="1124"><b>Évite les obstacles</b></a></div></div>
   <div class="band" id="accueil-fiches"></div>
   <div class="band" id="accueil-livres" hidden></div>
 </section>
@@ -120,7 +120,7 @@ if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', { value: f
 </section>
 
 <section data-v="robots" hidden>
-  <div class="tete band"><h1>Robots à construire</h1><p>Regarde le montage, câble le robot à l’écran, puis pilote-le avec le vrai code.</p><p>Premier robot : le robot Bluetooth. Trois autres arrivent bientôt.</p></div>
+  <div class="tete band"><h1>Robots à construire</h1><p>Regarde le montage, câble le robot à l’écran, puis pilote-le avec le vrai code.</p><p id="robots-intro">Choisis ton robot :</p><nav id="robots-choix" aria-label="Choisir un robot"></nav></div>
   <div class="band" id="robots-page"></div>
 </section>
 
@@ -144,9 +144,10 @@ if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', { value: f
 <script src="js/livres.js?v=7"></script>
 <script src="js/fiches.js?v=1"></script>
 <script src="js/moteur.js?v=4"></script>
-<script src="js/simulateur.js?v=5"></script>
-<script src="js/robots.js?v=1"></script>
-<script src="js/app.js?v=8"></script>
+<script src="js/simulateur.js?v=6"></script>
+<script src="js/robots-donnees.js?v=1"></script>
+<script src="js/robots.js?v=2"></script>
+<script src="js/app.js?v=9"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

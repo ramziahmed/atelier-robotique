@@ -4,7 +4,7 @@ Plateforme éducative en français pour apprendre Arduino, ESP32, Raspberry Pi e
 
 - 28 leçons : idée, matériel, branchements, code, défi et quiz
 - 5 simulateurs où l'élève écrit son code : Arduino UNO, ESP32, Raspberry Pi, Pico W et un robot
-- un robot Bluetooth à câbler à l'écran, puis à piloter avec son code
+- 4 voitures robots (télécommandée, Bluetooth, suiveuse de ligne, évite les obstacles) et un robot bonus, à câbler à l'écran puis à essayer avec leur code
 - 19 fiches gratuites à télécharger, plus les solutions des défis
 - une page pour les livres payants
 - 8 projets, un comparatif de cartes, 5 calculateurs et un glossaire
@@ -23,7 +23,9 @@ Dans le dépôt : **Settings > Pages**, source **Deploy from a branch**, branche
 |---|---|
 | `js/cours.js` | Leçons, projets, cartes et glossaire |
 | `js/livres.js` | Livres payants : titre, prix et lien d'achat |
-| `js/robots.js` | Robots à construire : vidéo, plan de câblage, code et simulation |
+| `js/robots-donnees.js` | Robots à construire : vidéo, matériel, plan de câblage et programmes |
+| `js/robots.js` | Table de câblage et essai des robots |
+| `codes/` | Programmes `.ino` à télécharger, identiques à ceux affichés sur le site |
 | `js/fiches.js` | Fiches à télécharger (fichiers dans `fiches/`) |
 | `js/simulateur.js` | Cartes virtuelles, exemples et robot |
 | `js/moteur.js` | Interpréteur C++ Arduino et Python des simulateurs |
