@@ -1,4 +1,4 @@
-# Atelier Robotique
+# Arduino à l’école
 
 Plateforme éducative en français pour apprendre Arduino, ESP32, Raspberry Pi et la robotique.
 
