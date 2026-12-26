@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Atelier Robotique</title>
+<meta name="claude:search" content="Plateforme éducative en français pour apprendre Arduino, ESP32, Raspberry Pi et la robotique. On y suit des leçons avec câblage, code et quiz, on essaie un simulateur de carte Arduino, on choisit des projets et on utilise des calculateurs d'électronique. Site de cours jaune et bleu-vert avec une carte Arduino dessinée. Aussi : cours de robotique, tutoriels électronique, e-learning.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Saira:wght@600;700&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#accueil"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="24" height="18" rx="5" fill="currentColor"/><path d="M16 9V4" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="4" r="3" fill="currentColor"/><circle cx="11.5" cy="17" r="3" class="eye"/><circle cx="20.5" cy="17" r="3" class="eye"/></svg>Atelier Robotique</a>
+  <nav class="scroll" aria-label="Navigation principale"><a href="#cours">Cours</a><a href="#projets">Projets</a><a href="#cartes">Cartes</a><a href="#outils">Outils</a><a href="#glossaire">Glossaire</a></nav>
+</header>
+
+<main id="main" tabindex="-1">
+<section data-v="accueil">
+  <div class="hero band">
+    <div class="intro">
+      <h1>Apprends la robotique en la faisant marcher</h1>
+      <p>Des leçons courtes en français sur Arduino, ESP32, Raspberry Pi et les robots&nbsp;: le câblage, le code expliqué, un défi et un quiz.</p>
+      <p class="btns"><a class="btn" id="reprendre" href="#arduino-1">Commencer la première leçon</a><a class="btn alt" href="#cours">Voir tous les cours</a></p>
+      <div class="pan">
+        <div class="tabs" id="progs" role="group" aria-label="Programme à essayer"></div>
+        <label id="simlab" for="simval"></label>
+        <input id="simval" type="range">
+        <button class="btn" id="simbtn" type="button" hidden>Maintenir le bouton appuyé</button>
+        <button class="lien" id="pause" type="button">Mettre en pause</button>
+      </div>
+    </div>
+    <div class="sim">
+      <svg id="carte" viewBox="0 0 640 385" role="img" aria-label="Carte Arduino reliée à une plaque d’essai"></svg>
+      <pre id="simcode" tabindex="0" aria-label="Code du programme en cours"></pre>
+    </div>
+  </div>
+  <div id="bandes"></div>
+  <div class="band">
+    <h2>Quelques projets à construire</h2>
+    <div class="grid" id="apercu"></div>
+    <p><a href="#projets">Voir les 8 projets</a></p>
+  </div>
+</section>
+
+<section data-v="cours" hidden>
+  <div class="tete band"><h1>Tous les cours</h1><p id="bilan"></p>
+    <label for="cherche">Chercher une leçon</label><input id="cherche" type="search" placeholder="servo, Wi-Fi, bouton…"></div>
+  <div class="band" id="liste"></div>
+</section>
+
+<section data-v="projets" hidden>
+  <div class="tete band"><h1>Projets à construire</h1><p>Chaque projet s’appuie sur une leçon. Termine-la d’abord, le reste sera plus simple.</p><div class="tabs" id="filtres" role="group" aria-label="Filtrer les projets"></div></div>
+  <div class="band"><div class="grid" id="projs"></div></div>
+</section>
+
+<section data-v="cartes" hidden>
+  <div class="tete band"><h1>Quelle carte choisir ?</h1><p>Un microcontrôleur exécute un seul programme, tout de suite. Un ordinateur comme le Raspberry Pi 5 fait tourner Linux.</p></div>
+  <div class="band" id="boards"></div>
+</section>
+
+<section data-v="outils" hidden>
+  <div class="tete band"><h1>Calculateurs</h1><p>Modifie les valeurs : le résultat suit immédiatement.</p></div>
+  <div class="band"><div class="grid tools">
+    <form><h2>Résistance pour une LED</h2>
+      <label for="o-vs">Alimentation (V)</label><input id="o-vs" type="number" step="0.1" min="0" value="5">
+      <label for="o-vl">Tension de la LED (V)</label><input id="o-vl" type="number" step="0.1" min="0" value="2">
+      <label for="o-ma">Courant voulu (mA)</label><input id="o-ma" type="number" step="1" min="0" value="15">
+      <output id="r-led"></output></form>
+    <form><h2>Code couleur d’une résistance</h2>
+      <svg id="resi" viewBox="0 0 300 70" aria-hidden="true"></svg>
+      <label for="b1">Premier anneau</label><select id="b1"></select>
+      <label for="b2">Deuxième anneau</label><select id="b2"></select>
+      <label for="b3">Multiplicateur</label><select id="b3"></select>
+      <label for="b4">Tolérance</label><select id="b4"><option value="5">Or, 5 %</option><option value="10">Argent, 10 %</option><option value="1">Marron, 1 %</option></select>
+      <output id="r-coul"></output></form>
+    <form><h2>Pont diviseur de tension</h2>
+      <label for="d-v">Tension d’entrée (V)</label><input id="d-v" type="number" step="0.1" min="0" value="5">
+      <label for="d-1">R1, côté entrée (Ω)</label><input id="d-1" type="number" min="0" value="1000">
+      <label for="d-2">R2, côté GND (Ω)</label><input id="d-2" type="number" min="0" value="2000">
+      <output id="r-div"></output></form>
+    <form><h2>Autonomie sur batterie</h2>
+      <label for="a-c">Capacité (mAh)</label><input id="a-c" type="number" min="0" value="2000">
+      <label for="a-a">Courant éveillé (mA)</label><input id="a-a" type="number" step="0.1" min="0" value="100">
+      <label for="a-s">Courant en sommeil (mA)</label><input id="a-s" type="number" step="0.01" min="0" value="0.1">
+      <label for="a-t">Secondes d’éveil par heure</label><input id="a-t" type="number" min="0" max="3600" value="5">
+      <output id="r-aut"></output></form>
+    <form><h2>Vitesse d’un robot</h2>
+      <label for="v-d">Diamètre des roues (mm)</label><input id="v-d" type="number" min="0" value="65">
+      <label for="v-r">Vitesse du moteur (tr/min)</label><input id="v-r" type="number" min="0" value="200">
+      <output id="r-vit"></output></form>
+  </div></div>
+</section>
+
+<section data-v="glossaire" hidden>
+  <div class="tete band"><h1>Glossaire</h1><label for="mot">Chercher un mot</label><input id="mot" type="search" placeholder="PWM, I2C, pont en H…"></div>
+  <div class="band"><dl id="defs"></dl></div>
+</section>
+
+<section data-v="lecon" hidden id="lecon"></section>
+</main>
+
+<footer class="band"><div><b>Atelier Robotique</b><p>Débranche toujours l’alimentation avant de modifier un câblage. Ne travaille jamais sur le 230 V. Ne laisse pas une batterie lithium charger sans surveillance.</p></div>
+<nav aria-label="Pied de page"><a href="#cours">Cours</a><a href="#projets">Projets</a><a href="#cartes">Cartes</a><a href="#outils">Outils</a><a href="#glossaire">Glossaire</a></nav></footer>
+
+<script src="js/cours.js"></script>
+<script src="js/app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
