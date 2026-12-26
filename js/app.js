@@ -4,7 +4,7 @@ const esc = s => String(s).replace(/[&<>"']/g, m => `&#${m.charCodeAt(0)};`);
 const fr = (n, d = 2) => n.toLocaleString('fr-FR', { maximumFractionDigits: d });
 // Espaces insécables devant : ; ? ! » dans les textes (jamais dans le code des leçons)
 const insecable = o => { for (const k in o) if (k !== 'code') typeof o[k] === 'string' ? o[k] = o[k].replace(/ ([:;?!»])/g, '\u00a0$1').replace(/« /g, '«\u00a0') : typeof o[k] === 'object' && insecable(o[k]); };
-[PARCOURS, LECONS, PROJETS, CARTES, GLOSSAIRE, LIVRES].forEach(insecable);
+[PARCOURS, LECONS, PROJETS, CARTES, GLOSSAIRE, LIVRES, FICHES].forEach(insecable);
 const nomP = id => PARCOURS.find(p => p.id === id).nom;
 
 // ---------- Progression, gardée dans ce navigateur ----------
@@ -174,6 +174,11 @@ document.querySelectorAll('.tools form').forEach(f => { f.oninput = calculer; f.
 // ---------- Livres ----------
 const boutiques = b => (Array.isArray(b.acheter) ? b.acheter : [['Acheter', b.acheter]]).filter(x => sur(x[1]));
 const sur = u => /^https:\/\//.test(u || '');
+// Fiches gratuites
+const apercuFiche = f => 'fiches/apercus/' + f.fichier.replace(/\.\w+$/, '.jpg');
+const lienFiche = (n, texte, titre, c = '') => `<a class="btn ${c}" href="fiches/${esc(n)}" download aria-label="${esc(texte)} : ${esc(titre)}">${esc(texte)}</a>`;
+$('liste-fiches').innerHTML = FICHES.map(g => `<section class="serie"><h2>${esc(g.titre)}</h2><p>${esc(g.intro)}</p><div class="grid">${g.liste.map(f => `<article class="fiche"><a class="vue" href="fiches/${esc(f.fichier)}" target="_blank" rel="noopener"><img src="${apercuFiche(f)}" alt="Agrandir la fiche ${esc(f.titre)}" loading="lazy"></a><h3>${esc(f.titre)}</h3><p>${esc(f.detail)}</p><p class="btns">${lienFiche(f.fichier, 'Télécharger', f.titre)}${f.solution ? lienFiche(f.solution, 'Solution', f.titre, 'alt') : ''}</p></article>`).join('')}</div></section>`).join('');
+$('accueil-fiches').innerHTML = `<h2>Des fiches gratuites à télécharger</h2><div class="grid">${FICHES[0].liste.slice(0, 3).map(f => `<a class="vue" href="#fiches"><img src="${apercuFiche(f)}" alt="Fiche ${esc(f.titre)}" loading="lazy"></a>`).join('')}</div><p><a class="btn" href="#fiches">Voir toutes les fiches</a></p>`;
 $('rayon').innerHTML = LIVRES.length ? LIVRES.map(b => `<article class="livre"><div class="couv" style="background:var(--${PARCOURS.some(p => p.id === b.parcours) ? b.parcours : 'arduino'})">${b.couverture ? `<img src="${esc(b.couverture)}" alt="Couverture de ${esc(b.titre)}">` : `<b>${esc(b.titre)}</b>${DESSINS[b.dessin || b.parcours] || DESSINS.robotique}`}</div><div><h2>${esc(b.titre)}</h2><p>${esc(b.description)}</p>${b.details ? `<p>${esc(b.details)}</p>` : ''}${b.prix ? `<p class="prix">${esc(b.prix)}</p>` : ''}<p class="btns">${boutiques(b).map(([n, u]) => `<a class="btn" href="${esc(u)}" rel="noopener">${esc(n)}</a>`).join('') || '<b>Lien d’achat à venir</b>'}${sur(b.extrait) ? `<a class="btn alt" href="${esc(b.extrait)}" rel="noopener">Lire un extrait</a>` : ''}</p>${boutiques(b).length ? '<p><small>Le paiement se fait sur le site du vendeur.</small></p>' : ''}</div></article>`).join('')
   : `<div class="livre"><div class="couv" style="background:var(--robotique)"><b>Bientôt</b>${DESSINS.robotique}</div><div><h2>Les premiers livres arrivent bientôt</h2><p>En attendant, les ${LECONS.length} leçons du site sont gratuites.</p><p class="btns"><a class="btn" href="#cours">Voir les cours</a></p></div></div>`;
 

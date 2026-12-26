@@ -123,3 +123,7 @@ textarea{display:block;width:100%;height:440px;resize:vertical;padding:14px;bord
 [data-v=simulateurs]>.band:last-child{padding-top:18px}#conseil{margin-bottom:10px}
 #banc{display:flex;flex-direction:column}.photo{order:2}.photo svg{margin:16px 0 0;max-height:150px}
 @media(max-width:640px){[data-v=simulateurs] .tete{padding-block:14px}[data-v=simulateurs] .tete p{display:none}#sim-cartes{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#sim-cartes button{flex:none}.commandes{padding-block:8px}#conseil{font-size:15px}}
+/* Fiches à télécharger */
+.serie+.serie{margin-top:clamp(32px,4vw,56px)}.fiche h3{margin:12px 0 4px}.fiche p{margin:0 0 12px}
+.vue{display:block;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}.vue img{display:block;width:100%;height:auto}.vue:hover{border-color:var(--link)}
+#accueil-fiches .grid{margin-bottom:20px}

@@ -4,6 +4,7 @@ Plateforme éducative en français pour apprendre Arduino, ESP32, Raspberry Pi e
 
 - 28 leçons : idée, matériel, branchements, code, défi et quiz
 - 5 simulateurs où l'élève écrit son code : Arduino UNO, ESP32, Raspberry Pi, Pico W et un robot
+- 19 fiches gratuites à télécharger, plus les solutions des défis
 - une page pour les livres payants
 - 8 projets, un comparatif de cartes, 5 calculateurs et un glossaire
 
@@ -21,6 +22,7 @@ Dans le dépôt : **Settings > Pages**, source **Deploy from a branch**, branche
 |---|---|
 | `js/cours.js` | Leçons, projets, cartes et glossaire |
 | `js/livres.js` | Livres payants : titre, prix et lien d'achat |
+| `js/fiches.js` | Fiches à télécharger (fichiers dans `fiches/`) |
 | `js/simulateur.js` | Cartes virtuelles, exemples et robot |
 | `js/moteur.js` | Interpréteur C++ Arduino et Python des simulateurs |
 | `js/app.js` | Accueil, navigation, quiz et calculateurs |
@@ -32,6 +34,10 @@ Pour ajouter une leçon, copie un bloc `{ ... }` dans `LECONS`, place-le dans so
 ## Après une modification
 
 Dans `index.html`, augmente le numéro `?v=3` du fichier modifié (`?v=4`, etc.). Les visiteurs reçoivent ainsi la nouvelle version tout de suite, au lieu d'une copie gardée par leur navigateur.
+
+## Ajouter une fiche
+
+Suis les deux étapes notées en haut de `js/fiches.js`. Pense aussi à refaire `fiches-arduino-a-l-ecole.pdf` et `.zip`, qui regroupent toutes les fiches.
 
 ## Ajouter un livre payant
 
