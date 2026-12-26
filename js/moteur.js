@@ -60,7 +60,7 @@ function motsPy(src) {
 const PC = { '||': 1, '&&': 2, '|': 3, '^': 4, '&': 5, '==': 6, '!=': 6, '<': 7, '>': 7, '<=': 7, '>=': 7, '<<': 8, '>>': 8, '+': 9, '-': 9, '*': 10, '/': 10, '%': 10 };
 const PP = { or: 1, and: 2, '==': 4, '!=': 4, '<': 4, '>': 4, '<=': 4, '>=': 4, in: 4, is: 4, not: 4, '|': 5, '^': 6, '&': 7, '<<': 8, '>>': 8, '+': 9, '-': 9, '*': 10, '/': 10, '//': 10, '%': 10 };
 const QUAL = new Set(['const', 'static', 'volatile', 'unsigned', 'signed', 'constexpr', 'long', 'short']);
-const BASE = new Set(['void', 'int', 'float', 'double', 'bool', 'boolean', 'char', 'byte', 'String', 'word', 'auto', 'size_t', 'uint8_t', 'int8_t', 'int16_t', 'uint16_t', 'int32_t', 'uint32_t', 'Servo', 'WebServer']);
+const BASE = new Set(['void', 'int', 'float', 'double', 'bool', 'boolean', 'char', 'byte', 'String', 'word', 'auto', 'size_t', 'uint8_t', 'int8_t', 'int16_t', 'uint16_t', 'int32_t', 'uint32_t', 'Servo', 'WebServer', 'SoftwareSerial']);
 const AFF = new Set(['=', '+=', '-=', '*=', '/=', '%=', '&=', '|=', '^=', '<<=', '>>=', '//=', '**=']);
 class Analyse {
   constructor(T, py) { this.T = T; this.i = 0; this.py = py; }
@@ -99,7 +99,7 @@ class Analyse {
     let ptr = false; while (this.est('*') || this.est('&')) { ptr = this.est('*') || ptr; this.i++; }
     const u = q.includes('unsigned'), lg = q.includes('long');
     const t = b === 'float' || b === 'double' ? 'float' : b === 'bool' || b === 'boolean' ? 'bool' : b === 'String' || b === 'char' && ptr ? 'String' : b === 'char' || b === 'auto' || b === 'int8_t' ? 'auto' : b === 'byte' || b === 'uint8_t' ? 'byte'
-      : b === 'uint32_t' || u && lg ? 'ulong' : b === 'int32_t' || lg ? 'long' : u || b === 'word' || b === 'uint16_t' || b === 'size_t' ? 'uint' : ['void', 'Servo', 'WebServer'].includes(b) ? b : 'int';
+      : b === 'uint32_t' || u && lg ? 'ulong' : b === 'int32_t' || lg ? 'long' : u || b === 'word' || b === 'uint16_t' || b === 'size_t' ? 'uint' : ['void', 'Servo', 'WebServer', 'SoftwareSerial'].includes(b) ? b : 'int';
     return { t, cst: q.includes('const') && !ptr || q.includes('constexpr'), stat: q.includes('static') }; }
   estType(o = 0) { const t = this.T[this.i + o]; return t.k === 'id' && (QUAL.has(t.v) || BASE.has(t.v)); }
   una() {
@@ -217,9 +217,10 @@ function creer(src, langue, env) {
   const py = langue === 'python', arbre = py ? new Analyse(motsPy(src), true).progPy() : new Analyse(motsC(src)).progC();
   const G = new Portee(null); let prof = 0;
   for (const n of Object.keys(env.globales)) G.v.set(n, { v: env.globales[n], sys: 1 });
-  const conv = (t, v, l) => { if (py || t === undefined || t === 'auto' || t === 'void' || t === 'Servo' || t === 'WebServer' || Array.isArray(v)) return v; if (t === 'String') return texte(v); if (t === 'bool') return vrai(v); if (t === 'float') return new Fl(nb(v, l)); if (typeof v === 'string' && v.length === 1) v = v.charCodeAt(0);
+  const conv = (t, v, l) => { if (py || t === undefined || t === 'auto' || t === 'void' || t === 'Servo' || t === 'WebServer' || t === 'SoftwareSerial' || Array.isArray(v)) return v; if (t === 'String') return texte(v); if (t === 'bool') return vrai(v); if (t === 'float') return new Fl(nb(v, l)); if (typeof v === 'string' && v.length === 1) v = v.charCodeAt(0);
     const n = Math.trunc(nb(v, l)); return t === 'byte' ? n & 255 : t === 'ulong' ? n >>> 0 : t === 'long' || env.bits === 32 && t === 'int' ? n | 0 : t === 'uint' ? (env.bits === 32 ? n >>> 0 : n & 65535) : (n << 16) >> 16; };
-  const egal = (a, b) => typeof a === 'string' || typeof b === 'string' || a == null || b == null || typeof a === 'object' && !(a instanceof Fl) || typeof b === 'object' && !(b instanceof Fl) || typeof a === 'function' ? a === b : nb(a) === nb(b);
+  const car = (x, y) => !py && typeof x === 'string' && x.length === 1 && (typeof y === 'number' || y instanceof Fl) ? x.charCodeAt(0) : x;
+  const egal = (x, y) => egal2(car(x, y), car(y, x)), egal2 = (a, b) => typeof a === 'string' || typeof b === 'string' || a == null || b == null || typeof a === 'object' && !(a instanceof Fl) || typeof b === 'object' && !(b instanceof Fl) || typeof a === 'function' ? a === b : nb(a) === nb(b);
   function calc(op, a, b, l) {
     if (op === '==') return egal(a, b); if (op === '!=') return !egal(a, b);
     if (op === 'in' || op === 'not in') { const r = Array.isArray(b) ? b.some(x => egal(x, a)) : String(b).includes(a); return op === 'in' ? r : !r; }
@@ -295,7 +296,7 @@ function creer(src, langue, env) {
       case 'decl': for (const d of n.D) {
         if (d.stat && d.cell) { s.v.set(d.n, d.cell); continue; }
         let v; const C = env.classes && Object.hasOwn(env.classes, d.t) && env.classes[d.t];
-        if (d.t === 'Servo' || d.t === 'WebServer') { if (!C) throw new Erreur(`« ${d.t} » n’est pas disponible sur cette carte virtuelle`, d.l); const a = []; for (const x of d.args || []) a.push(yield* ev(x, s)); v = C(a); }
+        if (d.t === 'Servo' || d.t === 'WebServer' || d.t === 'SoftwareSerial') { if (!C) throw new Erreur(`« ${d.t} » n’est pas disponible sur cette carte virtuelle`, d.l); const a = []; for (const x of d.args || []) a.push(yield* ev(x, s)); v = C(a); }
         else if (d.tab) { v = d.e ? yield* ev(d.e, s) : []; if (Array.isArray(v)) { v = v.map(x => conv(d.t, x, d.l)); if (d.taille) { const t = nb(yield* ev(d.taille, s), d.l); if (t > 5000) throw new Erreur('tableau trop grand pour le simulateur', d.l); while (v.length < t) v.push(conv(d.t, 0, d.l)); } v.type = d.t; } }
         else v = conv(d.t, d.e ? yield* ev(d.e, s) : d.args && d.args[0] ? yield* ev(d.args[0], s) : d.t === 'String' ? '' : 0, d.l);
         if (s.v.has(d.n) && !s.v.get(d.n).sys) throw new Erreur(`« ${d.n} » est déjà déclaré`, d.l);

@@ -188,20 +188,11 @@ const lireN = b => { const c = compDe(b.n); if (b.mode === 'OUTPUT') return b.v 
 const alea = (a, b) => a + Math.floor(Math.random() * Math.max(1, b - a));
 
 // ---------- Fonctions disponibles : C++ ----------
-function envC() {
-  const debut = performance.now(), ms = () => performance.now() - debut, bits = CARTES_SIM[carte].bits, esp = carte === 'esp32';
-  const MODE = { INPUT: 'INPUT', OUTPUT: 'OUTPUT', INPUT_PULLUP: 'PULLUP' };
-  const sortie = (p, v) => { const b = broche(p); if (b.mode !== 'OUTPUT') { note(`la broche ${b.n} n’est pas réglée en sortie : ajoute pinMode(${b.n}, OUTPUT) dans setup().`); if (b.mode) return; b.mode = 'OUTPUT'; b.v = Math.min(v, .08); return; } b.v = v; };
-  const servos = () => Object.values(B).some(b => b && b.servo);
+// Constantes et fonctions identiques sur toutes les cartes C++ (utilisées aussi par js/robots.js)
+function communsC(dire, ms) {
   const nombreTxt = (v, base) => base instanceof Fl || typeof base === 'number' ? (v instanceof Fl ? v.n.toFixed(nb(base)) : Math.trunc(nb(v)).toString(Math.min(36, Math.max(2, nb(base)))).toUpperCase()) : texte(v);
   const M1 = f => ([x]) => new Fl(f(nb(x)));
-  const g = {
-    HIGH: 1, LOW: 0, ...MODE, A0: 'A0', A1: 'A1', A2: 'A2', A3: 'A3', A4: 'A4', A5: 'A5', LED_BUILTIN: esp ? 2 : 13, PI: new Fl(Math.PI), HEX: 16, DEC: 10, BIN: 2, OCT: 8,
-    pinMode: ([p, m]) => { const b = broche(p); b.mode = m === 'PULLUP' ? 'INPUT' : m; b.pull = m === 'PULLUP'; },
-    digitalWrite: ([p, v]) => { const b = broche(p); if (carte === 'robot' && nb(b.n) === 3) b.trig = true; sortie(p, vrai(v) ? 1 : 0); },
-    digitalRead: ([p]) => lireN(broche(p)),
-    analogRead: ([p]) => { const b = broche(p === 0 && !esp ? 'A0' : p), c = compDe(b.n), M = esp ? 4095 : 1023; if (typeof b.n === 'number' && !esp) { note(`la broche ${b.n} n’est pas une entrée analogique : utilise A0 à A5.`); return 0; } return c && c[0] === 'pot' ? Math.round(entrees.pot * M) : alea(M * .2, M * .5); },
-    analogWrite: ([p, v]) => { const b = broche(p), x = Math.max(0, Math.min(255, nb(v))); if (!b.mode) b.mode = 'OUTPUT'; let ok = esp || [3, 5, 6, 9, 10, 11].includes(b.n); if (!ok) note(`la broche ${b.n} n’a pas de PWM : elle ne sait que s’allumer ou s’éteindre.`); if (!esp && servos() && (b.n === 9 || b.n === 10)) { ok = false; note('sur l’UNO, la bibliothèque Servo désactive le PWM des broches 9 et 10.'); } sortie(p, ok ? x / 255 : x > 127 ? 1 : 0); },
+  return { HIGH: 1, LOW: 0, INPUT: 'INPUT', OUTPUT: 'OUTPUT', INPUT_PULLUP: 'PULLUP', A0: 'A0', A1: 'A1', A2: 'A2', A3: 'A3', A4: 'A4', A5: 'A5', PI: new Fl(Math.PI), HEX: 16, DEC: 10, BIN: 2, OCT: 8,
     delay: ([t]) => ({ attendre: Math.max(0, nb(t)) }), delayMicroseconds: ([t]) => nb(t) > 2000 ? { attendre: nb(t) / 1000 } : null,
     millis: () => Math.floor(ms()), micros: () => Math.floor(ms() * 1000),
     map: ([x, a, b, c, d]) => { const [v, e, f, h, i] = [x, a, b, c, d].map(k => Math.trunc(nb(k))); if (e === f) throw new Erreur('map() : les deux premières limites sont égales'); return Math.trunc((v - e) * (i - h) / (f - e)) + h; },
@@ -209,6 +200,19 @@ function envC() {
     abs: ([x]) => x instanceof Fl ? new Fl(Math.abs(x.n)) : Math.abs(nb(x)), random: ([a, b]) => b === undefined ? alea(0, nb(a)) : alea(nb(a), nb(b)), randomSeed: () => null,
     sqrt: M1(Math.sqrt), sin: M1(Math.sin), cos: M1(Math.cos), tan: M1(Math.tan), floor: M1(Math.floor), ceil: M1(Math.ceil), round: ([x]) => Math.round(nb(x)), pow: ([a, b]) => new Fl(nb(a) ** nb(b)), atan2: ([a, b]) => new Fl(Math.atan2(nb(a), nb(b))), isnan: ([x]) => Number.isNaN(nb(x)),
     Serial: { m: { begin: () => null, flush: () => null, available: () => 0, print: ([v, b]) => dire(nombreTxt(v, b)), println: ([v, b]) => dire(v === undefined ? '\n' : nombreTxt(v, b) + '\n') } }
+  };
+}
+function envC() {
+  const debut = performance.now(), ms = () => performance.now() - debut, bits = CARTES_SIM[carte].bits, esp = carte === 'esp32';
+  const sortie = (p, v) => { const b = broche(p); if (b.mode !== 'OUTPUT') { note(`la broche ${b.n} n’est pas réglée en sortie : ajoute pinMode(${b.n}, OUTPUT) dans setup().`); if (b.mode) return; b.mode = 'OUTPUT'; b.v = Math.min(v, .08); return; } b.v = v; };
+  const servos = () => Object.values(B).some(b => b && b.servo);
+  const g = {
+    ...communsC(dire, ms), LED_BUILTIN: esp ? 2 : 13,
+    pinMode: ([p, m]) => { const b = broche(p); b.mode = m === 'PULLUP' ? 'INPUT' : m; b.pull = m === 'PULLUP'; },
+    digitalWrite: ([p, v]) => { const b = broche(p); if (carte === 'robot' && nb(b.n) === 3) b.trig = true; sortie(p, vrai(v) ? 1 : 0); },
+    digitalRead: ([p]) => lireN(broche(p)),
+    analogRead: ([p]) => { const b = broche(p === 0 && !esp ? 'A0' : p), c = compDe(b.n), M = esp ? 4095 : 1023; if (typeof b.n === 'number' && !esp) { note(`la broche ${b.n} n’est pas une entrée analogique : utilise A0 à A5.`); return 0; } return c && c[0] === 'pot' ? Math.round(entrees.pot * M) : alea(M * .2, M * .5); },
+    analogWrite: ([p, v]) => { const b = broche(p), x = Math.max(0, Math.min(255, nb(v))); if (!b.mode) b.mode = 'OUTPUT'; let ok = esp || [3, 5, 6, 9, 10, 11].includes(b.n); if (!ok) note(`la broche ${b.n} n’a pas de PWM : elle ne sait que s’allumer ou s’éteindre.`); if (!esp && servos() && (b.n === 9 || b.n === 10)) { ok = false; note('sur l’UNO, la bibliothèque Servo désactive le PWM des broches 9 et 10.'); } sortie(p, ok ? x / 255 : x > 127 ? 1 : 0); },
   };
   const classes = {};
   if (!esp) classes.Servo = () => { let b, a = 90; return { m: { attach: ([p]) => { b = broche(p); b.mode = 'OUTPUT'; b.servo = true; b.angle ??= 90; }, write: ([x]) => { a = Math.max(0, Math.min(180, Math.round(nb(x)))); if (b) b.angle = a; else note('le servo n’est pas attaché : ajoute attach(6) dans setup().'); }, read: () => a, detach: () => { if (b) b.servo = false; } } }; };
@@ -355,5 +359,5 @@ $('exec').onclick = executer; $('exec2').onclick = () => { executer(); if (inner
   choisir('uno');
 }
 const pourLecon = id => { choisir(POUR_LECON[id], id === 'robotique-3' ? EXPLORER : lecon(id)); };
-return { init, choisir, ouvrir, arreter, pourLecon, accepte: id => Object.hasOwn(POUR_LECON, id), cartes: CARTES_SIM };
+return { init, choisir, ouvrir, arreter, pourLecon, communsC, accepte: id => Object.hasOwn(POUR_LECON, id), cartes: CARTES_SIM };
 })();

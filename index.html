@@ -11,12 +11,12 @@ if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', { value: f
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Saira:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=9">
+<link rel="stylesheet" href="css/style.css?v=10">
 </head>
 <body>
 <header class="top">
   <a class="logo" href="#accueil"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="9" width="24" height="18" rx="5" fill="currentColor"/><path d="M16 9V4" stroke="currentColor" stroke-width="3"/><circle cx="16" cy="4" r="3" fill="currentColor"/><circle cx="11.5" cy="17" r="3" class="eye"/><circle cx="20.5" cy="17" r="3" class="eye"/></svg>Arduino à l’école</a>
-  <nav class="scroll" aria-label="Navigation principale"><a href="#cours">Cours</a><a href="#simulateurs">Simulateurs</a><a href="#fiches">Fiches</a><a href="#livres">Livres</a><a href="#projets">Projets</a><a href="#cartes">Cartes</a><a href="#outils">Outils</a><a href="#glossaire">Glossaire</a></nav>
+  <nav class="scroll" aria-label="Navigation principale"><a href="#cours">Cours</a><a href="#simulateurs">Simulateurs</a><a href="#robots">Robots</a><a href="#fiches">Fiches</a><a href="#livres">Livres</a><a href="#projets">Projets</a><a href="#cartes">Cartes</a><a href="#outils">Outils</a><a href="#glossaire">Glossaire</a></nav>
 </header>
 
 <main id="main" tabindex="-1">
@@ -45,6 +45,7 @@ if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', { value: f
     <div class="grid" id="apercu"></div>
     <p><a href="#projets">Voir les 8 projets</a></p>
   </div>
+  <div class="band"><div class="accueil-robot"><a href="#robots"><img src="videos/robot-bluetooth.jpg" alt="Robot à deux roues piloté par un téléphone" loading="lazy" width="720" height="1280"></a><div><h2>Câble et pilote ton premier robot</h2><p>Relie les moteurs, le pilote, le Bluetooth et les piles sur la table de câblage. Si un fil est faux, le robot réagit comme le vrai.</p><p><a class="btn" href="#robots">Construire le robot Bluetooth</a></p></div></div></div>
   <div class="band" id="accueil-fiches"></div>
   <div class="band" id="accueil-livres" hidden></div>
 </section>
@@ -118,6 +119,11 @@ if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', { value: f
   </div>
 </section>
 
+<section data-v="robots" hidden>
+  <div class="tete band"><h1>Robots à construire</h1><p>Regarde le montage, câble le robot à l’écran, puis pilote-le avec le vrai code.</p><p>Premier robot : le robot Bluetooth. Trois autres arrivent bientôt.</p></div>
+  <div class="band" id="robots-page"></div>
+</section>
+
 <section data-v="fiches" hidden>
   <div class="tete band"><h1>Fiches à télécharger</h1><p>Des fiches gratuites à imprimer ou à projeter en classe.</p><p class="btns"><a class="btn" href="fiches/fiches-arduino-a-l-ecole.pdf" download>Toutes les fiches en PDF (7 Mo)</a><a class="btn alt" href="fiches/fiches-arduino-a-l-ecole.zip" download>Toutes les images en ZIP (9 Mo)</a></p></div>
   <div class="band" id="liste-fiches"></div>
@@ -132,14 +138,15 @@ if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', { value: f
 </main>
 
 <footer class="band"><div><b>Arduino à l’école</b><p>Débranche toujours l’alimentation avant de modifier un câblage. Ne travaille jamais sur le 230 V. Ne laisse pas une batterie lithium charger sans surveillance.</p></div>
-<nav aria-label="Pied de page"><a href="#cours">Cours</a><a href="#simulateurs">Simulateurs</a><a href="#fiches">Fiches</a><a href="#livres">Livres</a><a href="#projets">Projets</a><a href="#cartes">Cartes</a><a href="#outils">Outils</a><a href="#glossaire">Glossaire</a></nav></footer>
+<nav aria-label="Pied de page"><a href="#cours">Cours</a><a href="#simulateurs">Simulateurs</a><a href="#robots">Robots</a><a href="#fiches">Fiches</a><a href="#livres">Livres</a><a href="#projets">Projets</a><a href="#cartes">Cartes</a><a href="#outils">Outils</a><a href="#glossaire">Glossaire</a></nav></footer>
 
 <script src="js/cours.js?v=3"></script>
 <script src="js/livres.js?v=7"></script>
 <script src="js/fiches.js?v=1"></script>
-<script src="js/moteur.js?v=3"></script>
-<script src="js/simulateur.js?v=4"></script>
-<script src="js/app.js?v=7"></script>
+<script src="js/moteur.js?v=4"></script>
+<script src="js/simulateur.js?v=5"></script>
+<script src="js/robots.js?v=1"></script>
+<script src="js/app.js?v=8"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

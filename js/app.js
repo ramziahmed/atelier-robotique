@@ -184,7 +184,7 @@ $('rayon').innerHTML = LIVRES.length ? LIVRES.map(b => `<article class="livre"><
 
 if (LIVRES.length) $('accueil-livres').innerHTML = `<h2>Les livres pour aller plus loin</h2><div class="grid">${LIVRES.map(b => `<div class="note mini">${b.couverture ? `<img src="${esc(b.couverture)}" alt="" loading="lazy">` : ''}<div><h3>${esc(b.titre)}</h3><p>${esc(b.details)}</p></div></div>`).join('')}</div><p><a class="btn" href="#livres">Voir les livres</a></p>`;
 $('accueil-livres').hidden = !LIVRES.length;
-Simu.init(DESSINS);
+Simu.init(DESSINS); Robots.init();
 
 // ---------- Navigation ----------
 function aller(debut) {
@@ -193,6 +193,7 @@ function aller(debut) {
   const sim = h.startsWith('sim-') && Object.hasOwn(Simu.cartes, h.slice(4)); if (sim) Simu.choisir(h.slice(4));
   const v = l ? 'lecon' : sim ? 'simulateurs' : document.querySelector(`main>[data-v="${CSS.escape(h)}"]`) && h !== 'lecon' ? h : 'accueil';
   if (v !== 'simulateurs') Simu.arreter();
+  if (v !== 'robots') Robots.quitter();
   if (l) montrerLecon(l);
   document.querySelectorAll('main>[data-v]').forEach(s => s.hidden = s.dataset.v !== v);
   if (v === 'simulateurs') Simu.ouvrir();
