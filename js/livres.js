@@ -18,6 +18,7 @@ const LIVRES = [
   { titre: 'Arduino à l’école : niveau intermédiaire',
     description: 'Projets connectés et multitâche : millis(), interruptions, I2C, Bluetooth, RFID et NeoPixel, puis 3 grands projets : suiveur de ligne, station météo et voiture Bluetooth. Avec schémas en couleur, défis à 3 niveaux et quiz corrigés.',
     details: 'Par Ramzi Ahmed. Collection « Arduino à l’école », tome 2. Dès 12 ans. Livre Kindle en français.',
+    couverture: 'images/niveau-intermediaire.jpg',
     parcours: 'arduino',
     acheter: [['Amazon France', 'https://www.amazon.fr/dp/B0HTSLYYGZ'], ['Amazon Canada', 'https://www.amazon.ca/dp/B0HTSLYYGZ']] },
   { titre: '101 capteurs pour Arduino',
