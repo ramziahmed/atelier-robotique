@@ -23,11 +23,18 @@ const LIVRES = [
   { titre: '101 capteurs pour Arduino',
     description: 'Le guide illustré, étape par étape, pour brancher, coder et comprendre. Chacun des 101 capteurs, du plus simple au plus avancé, a sa fiche de 2 pages : explication simple, câblage en image, code C++ commenté, le même programme en blocs et un défi.',
     details: 'Par Ramzi Ahmed. Collection « Arduino à l’école », tome 5. Livre Kindle en français.',
-    parcours: 'raspberry', dessin: 'arduino',
+    couverture: 'images/101-capteurs.jpg',
+    parcours: 'arduino',
     acheter: [['Amazon France', 'https://www.amazon.fr/dp/B0HX48ZYHL'], ['Amazon Canada', 'https://www.amazon.ca/dp/B0HX48ZYHL']] },
   { titre: '51 actionneurs pour Arduino',
     description: 'Le guide illustré pour éclairer, afficher, sonner et faire bouger tes montages. Chacun des 51 actionneurs a sa fiche de 2 pages : explication simple, câblage en image, code C++ commenté, le même programme en blocs et un défi.',
     details: 'Par Ramzi Ahmed. Collection « Arduino à l’école », tome 6. Livre Kindle en français.',
     parcours: 'robotique',
-    acheter: [['Amazon France', 'https://www.amazon.fr/dp/B0HX2DHDZ3'], ['Amazon Canada', 'https://www.amazon.ca/dp/B0HX2DHDZ3']] }
+    acheter: [['Amazon France', 'https://www.amazon.fr/dp/B0HX2DHDZ3'], ['Amazon Canada', 'https://www.amazon.ca/dp/B0HX2DHDZ3']] },
+  { titre: 'Maîtriser l’ESP32',
+    description: 'De zéro au premier projet connecté : broches GPIO, PWM, ADC et DAC, Wi-Fi et serveur web pour piloter une LED depuis ton téléphone. Avec 2 projets complets, une station météo Wi-Fi et un interrupteur connecté, le câblage dessiné et le code C++ expliqué.',
+    details: 'Par Ramzi Ahmed. Collection « Arduino à l’école », niveau intermédiaire.',
+    couverture: 'images/maitriser-esp32.jpg',
+    parcours: 'esp32',
+    acheter: '' }
 ];
