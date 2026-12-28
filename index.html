@@ -11,7 +11,7 @@ if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', { value: f
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Saira:wght@600;700&display=swap">
-<link rel="stylesheet" href="css/style.css?v=13">
+<link rel="stylesheet" href="css/style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -136,9 +136,9 @@ if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', { value: f
 </section>
 
 <section data-v="codes-esp32" hidden>
-  <div class="tete band"><h1>Les codes du livre « Maîtriser l’ESP32 »</h1><p>Tous les programmes du livre, prêts à copier dans l’Arduino IDE ou dans le simulateur Wokwi.</p>
+  <div class="tete band"><h1>Les codes du livre « Maîtriser l’ESP32 »</h1><p>Tous les programmes du livre, prêts à copier dans l’Arduino IDE, et les câblages prêts pour le simulateur Wokwi.</p>
     <p class="btns"><a class="btn" href="codes/maitriser-esp32/codes-maitriser-esp32.zip" download>Tout télécharger (ZIP)</a><a class="btn alt" href="https://wokwi.com/projects/new/esp32" target="_blank" rel="noopener">Ouvrir le simulateur Wokwi</a></p></div>
-  <div class="band"><div class="note"><h2>Avant de commencer</h2><ul><li>Installe l’Arduino IDE 2 avec le paquet « esp32 by Espressif Systems », version 3 ou plus récente.</li><li>Choisis la carte « ESP32 Dev Module ».</li><li>Remplace <code>NomDeVotreReseau</code> et <code>VotreMotDePasse</code> par ceux de ton Wi-Fi. Dans Wokwi, le réseau s’appelle <code>Wokwi-GUEST</code>, sans mot de passe.</li></ul></div>
+  <div class="band"><div class="note"><h2>Avant de commencer</h2><ul><li>Installe l’Arduino IDE 2 avec le paquet « esp32 by Espressif Systems », version 3 ou plus récente.</li><li>Choisis la carte « ESP32 Dev Module ».</li><li>Remplace <code>NomDeVotreReseau</code> et <code>VotreMotDePasse</code> par ceux de ton Wi-Fi. Dans Wokwi, le réseau s’appelle <code>Wokwi-GUEST</code>, sans mot de passe.</li><li>Pas de carte ? Les programmes marqués « Wokwi » ont leur câblage prêt pour le simulateur : ouvre « Simuler sur Wokwi » sous le code.</li></ul></div>
     <label for="cherche-code">Chercher un programme</label><input id="cherche-code" type="search" placeholder="Wi-Fi, OLED, chapitre 7…"><p id="codes-vide" hidden>Aucun programme ne correspond. Essaie un autre mot.</p>
     <div id="liste-codes"></div>
     <p>Tu peux recopier et modifier ces programmes librement, pour toi ou en classe.</p></div>
@@ -152,13 +152,13 @@ if (!Array.prototype.at) Object.defineProperty(Array.prototype, 'at', { value: f
 
 <script src="js/cours.js?v=3"></script>
 <script src="js/livres.js?v=9"></script>
-<script src="js/codes-esp32.js?v=1"></script>
+<script src="js/codes-esp32.js?v=2"></script>
 <script src="js/fiches.js?v=1"></script>
 <script src="js/moteur.js?v=5"></script>
 <script src="js/simulateur.js?v=6"></script>
 <script src="js/robots-donnees.js?v=2"></script>
 <script src="js/robots.js?v=3"></script>
-<script src="js/app.js?v=10"></script>
+<script src="js/app.js?v=11"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>

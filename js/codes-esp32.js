@@ -1,5 +1,6 @@
 // Programmes du livre « Maîtriser l’ESP32 ». Copie exacte des fichiers de codes/maitriser-esp32/.
-// extrait : 1 signale un morceau de code à insérer dans un autre programme. biblio : bibliothèque à installer.
+// extrait : 1 signale un morceau de code à insérer dans un autre programme. biblio : bibliothèques à installer.
+// wokwi : câblage diagram.json du simulateur Wokwi (copie de codes/maitriser-esp32/wokwi/).
 const CODES_ESP32 = [
   { titre: "Chapitre 2 · Installer l’environnement", liste: [
     { titre: "Premier test : faire clignoter une LED", fichier: "02_Test_LED.ino",
@@ -14,6 +15,71 @@ void loop() {
   delay(500);
   digitalWrite(2, LOW);
   delay(500);
+}`,
+      wokwi: `{
+  "version": 1,
+  "author": "Ramzi Ahmed - Arduino a l'ecole",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 120,
+      "left": 170,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 40,
+      "left": 260,
+      "attrs": {
+        "color": "red"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:2",
+      "r1:1",
+      "green",
+      []
+    ],
+    [
+      "r1:2",
+      "led1:A",
+      "green",
+      []
+    ],
+    [
+      "led1:C",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
 }` } ] },
   { titre: "Chapitre 4 · GPIO, PWM, ADC et DAC", liste: [
     { titre: "Le variateur de lumière (PWM)", fichier: "04_PWM.ino",
@@ -30,6 +96,71 @@ void loop() {
     ledcWrite(PIN_LED, duty);
     delay(5);
   }
+}`,
+      wokwi: `{
+  "version": 1,
+  "author": "Ramzi Ahmed - Arduino a l'ecole",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 120,
+      "left": 170,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 40,
+      "left": 260,
+      "attrs": {
+        "color": "green"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:5",
+      "r1:1",
+      "green",
+      []
+    ],
+    [
+      "r1:2",
+      "led1:A",
+      "green",
+      []
+    ],
+    [
+      "led1:C",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
 }` },
     { titre: "Lire une tension (ADC)", fichier: "04_ADC.ino",
       code: `const int PIN_CAPTEUR = 34; // ADC1, entrée seule
@@ -44,6 +175,60 @@ void loop() {
   Serial.printf("Valeur brute: %d - Tension: %.2f V\\n",
                 valeur, tension);
   delay(500);
+}`,
+      wokwi: `{
+  "version": 1,
+  "author": "Ramzi Ahmed - Arduino a l'ecole",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 40,
+      "left": 220,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "pot1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pot1:SIG",
+      "esp:34",
+      "green",
+      []
+    ],
+    [
+      "pot1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
 }` },
     { titre: "Une vraie sortie analogique (DAC)", fichier: "04_DAC.ino",
       code: `const int PIN_DAC = 25;
@@ -71,6 +256,60 @@ void loop() {
   angle(0);   delay(1000);
   angle(90);  delay(1000);
   angle(180); delay(1000);
+}`,
+      wokwi: `{
+  "version": 1,
+  "author": "Ramzi Ahmed - Arduino a l'ecole",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "servo1",
+      "top": 0,
+      "left": 220,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "servo1:PWM",
+      "esp:13",
+      "orange",
+      []
+    ],
+    [
+      "servo1:V+",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "servo1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
 }` } ] },
   { titre: "Chapitre 5 · Se connecter au Wi-Fi", liste: [
     { titre: "La connexion de base", fichier: "05_WiFi.ino",
@@ -99,6 +338,62 @@ void setup() {
 }
 
 void loop() {
+}` },
+    { titre: "La connexion de base, version simulateur (Wokwi-GUEST)", fichier: "05_WiFi_Wokwi.ino",
+      code: `#include <WiFi.h>
+
+const char* ssid = "Wokwi-GUEST";
+const char* motDePasse = "";
+
+void setup() {
+  Serial.begin(115200);
+  WiFi.begin(ssid, motDePasse);
+  Serial.print("Connexion au WiFi");
+  unsigned long debut = millis();
+  while (WiFi.status() != WL_CONNECTED
+         && millis() - debut < 15000) {   // 15 s maximum
+    delay(400);
+    Serial.print(".");
+  }
+  Serial.println();
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.print("Connecte ! Adresse IP : ");
+    Serial.println(WiFi.localIP());
+  } else {
+    Serial.println("Echec : verifie le nom et le mot de passe");
+  }
+}
+
+void loop() {
+}`,
+      wokwi: `{
+  "version": 1,
+  "author": "Ramzi Ahmed - Arduino a l'ecole",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ]
+  ],
+  "dependencies": {}
 }` },
     { titre: "Le fichier secrets.h", fichier: "secrets.h",
       code: `// secrets.h (à ne jamais publier)
@@ -188,6 +483,60 @@ void loop() {
                   temperature, humidite);
   }
   delay(2000);
+}`,
+      wokwi: `{
+  "version": 1,
+  "author": "Ramzi Ahmed - Arduino a l'ecole",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -60,
+      "left": 200,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "dht1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "dht1:SDA",
+      "esp:4",
+      "green",
+      []
+    ],
+    [
+      "dht1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
 }` },
     { titre: "Distance (HC-SR04)", fichier: "07_HC_SR04.ino",
       code: `const int PIN_TRIG = 5;
@@ -209,6 +558,66 @@ void loop() {
   float distanceCm = duree * 0.0343 / 2;
   Serial.printf("Distance : %.1f cm\\n", distanceCm);
   delay(300);
+}`,
+      wokwi: `{
+  "version": 1,
+  "author": "Ramzi Ahmed - Arduino a l'ecole",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultra1",
+      "top": -80,
+      "left": 200,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "ultra1:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "ultra1:TRIG",
+      "esp:5",
+      "orange",
+      []
+    ],
+    [
+      "ultra1:ECHO",
+      "esp:18",
+      "blue",
+      []
+    ],
+    [
+      "ultra1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
 }` } ] },
   { titre: "Chapitre 8 · Projet : station météo Wi-Fi", liste: [
     { titre: "La station météo complète", fichier: "08_Station_meteo.ino", biblio: "DHT sensor library",
@@ -372,7 +781,7 @@ void setup() {
 
 void loop() {}` } ] },
   { titre: "Chapitre 12 · Écran OLED I2C", liste: [
-    { titre: "Premier affichage", fichier: "12_OLED_bonjour.ino", biblio: "Adafruit SSD1306 et Adafruit GFX",
+    { titre: "Premier affichage", fichier: "12_OLED_bonjour.ino", biblio: "Adafruit SSD1306 et Adafruit GFX Library",
       code: `#include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
@@ -396,8 +805,70 @@ void setup() {
   ecran.display();                      // envoie l'image
 }
 
-void loop() {}` },
-    { titre: "Afficher une mesure", fichier: "12_OLED_DHT22.ino", biblio: "DHT sensor library ; Adafruit SSD1306 et Adafruit GFX",
+void loop() {}`,
+      wokwi: `{
+  "version": 1,
+  "author": "Ramzi Ahmed - Arduino a l'ecole",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 60,
+      "left": 220,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:21",
+      "oled1:SDA",
+      "blue",
+      []
+    ],
+    [
+      "esp:22",
+      "oled1:SCL",
+      "orange",
+      []
+    ],
+    [
+      "oled1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "oled1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}` },
+    { titre: "Afficher une mesure", fichier: "12_OLED_DHT22.ino", biblio: "DHT sensor library, Adafruit SSD1306 et Adafruit GFX Library",
       code: `#include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
@@ -428,6 +899,93 @@ void loop() {
   }
   ecran.display();
   delay(2000);
+}`,
+      wokwi: `{
+  "version": 1,
+  "author": "Ramzi Ahmed - Arduino a l'ecole",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 60,
+      "left": 220,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -60,
+      "left": 200,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:21",
+      "oled1:SDA",
+      "blue",
+      []
+    ],
+    [
+      "esp:22",
+      "oled1:SCL",
+      "orange",
+      []
+    ],
+    [
+      "oled1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "oled1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "dht1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "dht1:SDA",
+      "esp:4",
+      "green",
+      []
+    ],
+    [
+      "dht1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
 }` },
     { titre: "Le scanner I2C", fichier: "12_Scanner_I2C.ino",
       code: `#include <Wire.h>
@@ -440,8 +998,70 @@ void setup() {
       Serial.printf("Module trouve a l'adresse 0x%02X\\n", a);
   }
 }
-void loop() {}` },
-    { titre: "Dessiner et animer", fichier: "12_OLED_animation.ino", biblio: "Adafruit SSD1306 et Adafruit GFX",
+void loop() {}`,
+      wokwi: `{
+  "version": 1,
+  "author": "Ramzi Ahmed - Arduino a l'ecole",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 60,
+      "left": 220,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:21",
+      "oled1:SDA",
+      "blue",
+      []
+    ],
+    [
+      "esp:22",
+      "oled1:SCL",
+      "orange",
+      []
+    ],
+    [
+      "oled1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "oled1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}` },
+    { titre: "Dessiner et animer", fichier: "12_OLED_animation.ino", biblio: "Adafruit SSD1306 et Adafruit GFX Library",
       code: `#include <Wire.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_SSD1306.h>
@@ -461,6 +1081,68 @@ void loop() {
   x = x + dx;
   if (x > 118 || x < 10) dx = -dx;               // rebond
   delay(20);
+}`,
+      wokwi: `{
+  "version": 1,
+  "author": "Ramzi Ahmed - Arduino a l'ecole",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "board-ssd1306",
+      "id": "oled1",
+      "top": 60,
+      "left": 220,
+      "attrs": {
+        "i2cAddress": "0x3c"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "esp:21",
+      "oled1:SDA",
+      "blue",
+      []
+    ],
+    [
+      "esp:22",
+      "oled1:SCL",
+      "orange",
+      []
+    ],
+    [
+      "oled1:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "oled1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
 }` } ] },
   { titre: "Chapitre 13 · Le point d’accès Wi-Fi", liste: [
     { titre: "L’ESP32 crée son propre Wi-Fi", fichier: "13_Point_acces.ino",
@@ -533,6 +1215,95 @@ void setup() {
 
 void loop() {}` } ] },
   { titre: "Chapitre 15 · Projet : alarme connectée", liste: [
+    { titre: "Tester le capteur PIR et le buzzer", fichier: "15_Test_PIR_buzzer.ino",
+      code: `// Test du capteur PIR et du buzzer (chapitre 15)
+const int PIN_PIR = 27, PIN_BUZZER = 18, PIN_LED = 2;
+
+void setup() {
+  pinMode(PIN_PIR, INPUT);
+  pinMode(PIN_BUZZER, OUTPUT);
+  pinMode(PIN_LED, OUTPUT);
+}
+
+void loop() {
+  bool mouvement = digitalRead(PIN_PIR) == HIGH;
+  digitalWrite(PIN_BUZZER, mouvement ? HIGH : LOW);
+  digitalWrite(PIN_LED, mouvement ? HIGH : LOW);
+  delay(100);
+}`,
+      wokwi: `{
+  "version": 1,
+  "author": "Ramzi Ahmed - Arduino a l'ecole",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": -60,
+      "left": 220,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 100,
+      "left": 240,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "pir1:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "pir1:OUT",
+      "esp:27",
+      "orange",
+      []
+    ],
+    [
+      "pir1:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "bz1:2",
+      "esp:18",
+      "blue",
+      []
+    ],
+    [
+      "bz1:1",
+      "esp:GND.2",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}` },
     { titre: "L’alarme connectée complète", fichier: "15_Alarme_connectee.ino",
       code: `#include <WiFi.h>
 #include <WebServer.h>
