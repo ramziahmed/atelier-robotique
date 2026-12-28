@@ -8,6 +8,7 @@
 //    parcours: 'arduino',                   // arduino, esp32, raspberry ou robotique : choisit la couleur
 //    dessin: 'arduino',                     // facultatif : autre dessin pour la couverture
 //    extrait: 'https://...',                // facultatif : lien vers quelques pages gratuites
+//    codes: '#codes-esp32',                 // facultatif : page du site qui donne les programmes du livre
 //    acheter: 'https://...' },              // page de vente du livre
 //
 // Plusieurs boutiques : acheter: [['Amazon France', 'https://...'], ['Amazon Canada', 'https://...']]
@@ -40,9 +41,10 @@ const LIVRES = [
     parcours: 'robotique',
     acheter: [['Amazon France', 'https://www.amazon.fr/dp/B0HX2DHDZ3'], ['Amazon Canada', 'https://www.amazon.ca/dp/B0HX2DHDZ3']] },
   { titre: 'Maîtriser l’ESP32',
-    description: 'De zéro au premier projet connecté : broches GPIO, PWM, ADC et DAC, Wi-Fi et serveur web pour piloter une LED depuis ton téléphone. Avec 2 projets complets, une station météo Wi-Fi et un interrupteur connecté, le câblage dessiné et le code C++ expliqué.',
-    details: 'Par Ramzi Ahmed. Collection « Arduino à l’école », niveau intermédiaire.',
+    description: 'De l’Arduino UNO à tes premiers objets connectés : Wi-Fi, serveur web, Bluetooth et BLE, capteurs, écran OLED, broches tactiles et sommeil profond. Avec 3 projets complets (station météo, interrupteur et alarme connectés), le câblage dessiné, le code C++ expliqué, les programmes en blocs et des défis corrigés.',
+    details: 'Par Ramzi Ahmed. Collection « Arduino à l’école », niveau intermédiaire. 89 pages.',
     couverture: 'images/maitriser-esp32.jpg',
     parcours: 'esp32',
+    codes: '#codes-esp32',
     acheter: '' }
 ];

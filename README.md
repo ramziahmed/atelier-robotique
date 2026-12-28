@@ -25,6 +25,7 @@ Dans le dépôt : **Settings > Pages**, source **Deploy from a branch**, branche
 | `js/livres.js` | Livres payants : titre, prix et lien d'achat |
 | `js/robots-donnees.js` | Robots à construire : vidéo, matériel, plan de câblage et programmes |
 | `js/robots.js` | Table de câblage et essai des robots |
+| `js/codes-esp32.js` | Programmes du livre « Maîtriser l’ESP32 » (fichiers dans `codes/maitriser-esp32/`) |
 | `codes/` | Programmes `.ino` à télécharger, identiques à ceux affichés sur le site |
 | `js/fiches.js` | Fiches à télécharger (fichiers dans `fiches/`) |
 | `js/simulateur.js` | Cartes virtuelles, exemples et robot |
