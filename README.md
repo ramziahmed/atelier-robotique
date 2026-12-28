@@ -4,7 +4,7 @@ Plateforme éducative en français pour apprendre Arduino, ESP32, Raspberry Pi e
 
 - 28 leçons : idée, matériel, branchements, code, défi et quiz
 - 5 simulateurs où l'élève écrit son code : Arduino UNO, ESP32, Raspberry Pi, Pico W et un robot
-- 4 voitures robots (télécommandée, Bluetooth, suiveuse de ligne, évite les obstacles) et un robot bonus, à câbler à l'écran puis à essayer avec leur code
+- 5 voitures robots (télécommandée, Bluetooth, suiveuse de ligne, évite les obstacles, tout-en-un) et un robot bonus, à câbler à l'écran puis à essayer avec leur code
 - 19 fiches gratuites à télécharger, plus les solutions des défis
 - une page pour les livres payants
 - 8 projets, un comparatif de cartes, 5 calculateurs et un glossaire

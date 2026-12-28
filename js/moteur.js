@@ -229,6 +229,7 @@ function creer(src, langue, env) {
       if (py && op === '*') return String(a).repeat(Math.max(0, Math.min(200, nb(b, l))));
       if (typeof a === typeof b && '<=>='.includes(op)) return op === '<' ? a < b : op === '>' ? a > b : op === '<=' ? a <= b : a >= b;
     }
+    if (!py) { a = car(a, 0); b = car(b, 0); } // en C++, un caractère est aussi un nombre : c - '0'
     if (py && op === '*' && Array.isArray(a)) return Array.from({ length: Math.min(5000, a.length * nb(b, l)) }, (_, i) => a[i % a.length]);
     const x = nb(a, l), y = nb(b, l), f = a instanceof Fl || b instanceof Fl, R = n => f ? new Fl(n) : n;
     switch (op) {

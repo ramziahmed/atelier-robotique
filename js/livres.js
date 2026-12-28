@@ -15,6 +15,12 @@
 // IMPORTANT : ne mets jamais le PDF d'un livre payant dans ce dépôt. Il est public,
 // tout le monde pourrait le télécharger. Dépose-le chez ton service de vente.
 const LIVRES = [
+  { titre: 'Voitures robots : Arduino, mBlock et C++',
+    description: '5 robots à construire et à programmer pas à pas : télécommandé, Bluetooth, suiveur de ligne, évite-obstacles et tout-en-un. Avec le câblage dessiné broche par broche, le code C++ expliqué ligne par ligne, le même programme en blocs mBlock, des défis et un quiz.',
+    details: 'Par Ramzi Ahmed. Collection « Arduino à l’école », édition complète. Pour débutants. Livre Kindle en français.',
+    couverture: 'images/voitures-robots.jpg',
+    parcours: 'robotique',
+    acheter: [['Amazon France', 'https://www.amazon.fr/dp/B0HY11R91S'], ['Amazon Canada', 'https://www.amazon.ca/dp/B0HY11R91S']] },
   { titre: 'Arduino à l’école : niveau intermédiaire',
     description: 'Projets connectés et multitâche : millis(), interruptions, I2C, Bluetooth, RFID et NeoPixel, puis 3 grands projets : suiveur de ligne, station météo et voiture Bluetooth. Avec schémas en couleur, défis à 3 niveaux et quiz corrigés.',
     details: 'Par Ramzi Ahmed. Collection « Arduino à l’école », tome 2. Dès 12 ans. Livre Kindle en français.',
